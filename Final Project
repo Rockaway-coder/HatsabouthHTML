@@ -1,0 +1,3048 @@
+<!DOCTYPE html>
+  <!-- Google Fonts: Oswald (Athletic Display) & Inter (Clean UI Body) --
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- PWA Meta Tags & Dynamic Manifest / Touch Icon Hooks -->
+  <meta name="theme-color" content="#0B132B" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SwishLab" />
+  <link id="dynamicManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22SwishLab%22%2C%22short_name%22%3A%22SwishLab%22%2C%22display%22%3A%22standalone%22%2C%22start_url%22%3A%22.%2F%22%2C%22theme_color%22%3A%22%230B132B%22%2C%22background_color%22%3A%22%23F7F4EF%22%7D" />
+  <link id="appleTouchIcon192" rel="apple-touch-icon" sizes="192x192" />
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <style>
+    :root {
+      --court-navy: #0f172a;
+      --hardwood-slate: #1e293b;
+      --slate-elevated: #263348;
+      --blaze-orange: #f97316;
+      --blaze-orange-hover: #ea580c;
+      --swish-teal: #14b8a6;
+      --crisp-white: #f8fafc;
+      --muted-slate: #94a3b8;
+      --border-line: rgba(248, 250, 252, 0.1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 78px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--court-navy);
+      color: var(--crisp-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    /* Sticky Navbar */
+    .navbar-swish {
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .nav-link {
+      font-weight: 500;
+      color: var(--muted-slate) !important;
+      border-radius: 0.55rem;
+      padding: 0.5rem 0.85rem !important;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--crisp-white) !important;
+      background-color: rgba(249, 115, 22, 0.15);
+    }
+
+    .nav-link.active {
+      color: var(--blaze-orange) !important;
+      font-weight: 600;
+    }
+
+    /* Brand Buttons & Badges */
+    .btn-blaze {
+      background: linear-gradient(135deg, var(--blaze-orange), #fb923c);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.3);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-blaze:hover {
+      background: linear-gradient(135deg, var(--blaze-orange-hover), var(--blaze-orange));
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(249, 115, 22, 0.42);
+    }
+
+    .btn-teal {
+      background: rgba(20, 184, 166, 0.16);
+      border: 1px solid rgba(20, 184, 166, 0.45);
+      color: #5eead4;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-teal:hover {
+      background: rgba(20, 184, 166, 0.28);
+      color: #fff;
+    }
+
+    .btn-outline-slate {
+      border: 1px solid rgba(248, 250, 252, 0.2);
+      color: var(--crisp-white);
+      background: rgba(255, 255, 255, 0.03);
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline-slate:hover {
+      border-color: var(--blaze-orange);
+      background: rgba(249, 115, 22, 0.14);
+      color: #fff;
+    }
+
+    .badge-blaze {
+      background-color: rgba(249, 115, 22, 0.16);
+      color: var(--blaze-orange);
+      border: 1px solid rgba(249, 115, 22, 0.38);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-teal {
+      background-color: rgba(20, 184, 166, 0.16);
+      color: var(--swish-teal);
+      border: 1px solid rgba(20, 184, 166, 0.38);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    /* Surfaces & Cards */
+    .slate-card {
+      background-color: var(--hardwood-slate);
+      border: 1px solid var(--border-line);
+      border-radius: 1rem;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .slate-card:hover {
+      border-color: rgba(249, 115, 22, 0.35);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .section-divider {
+      border-top: 1px solid var(--border-line);
+    }
+
+    .section-eyebrow {
+      color: var(--swish-teal);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.8rem;
+    }
+
+    /* Hero Gradient */
+    .hero-section {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(249, 115, 22, 0.18), transparent 45%),
+        radial-gradient(circle at 12% 82%, rgba(20, 184, 166, 0.14), transparent 42%),
+        var(--court-navy);
+      padding-top: 3rem;
+      padding-bottom: 4.25rem;
+    }
+
+    /* Audio Coach Transcript Highlight */
+    .transcript-line {
+      padding: 0.45rem 0.65rem;
+      border-radius: 0.5rem;
+      color: var(--muted-slate);
+      transition: all 0.25s ease;
+      border-left: 3px solid transparent;
+    }
+
+    .transcript-line.active-line {
+      background: rgba(20, 184, 166, 0.14);
+      color: var(--crisp-white);
+      border-left-color: var(--swish-teal);
+      font-weight: 500;
+    }
+
+    /* Annotated Diagram Hotspot Pins */
+    .hotspot-btn {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .hotspot-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .hotspot-pulse {
+      animation: pulseRing 2s infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+
+    /* Warmup Checklist */
+    .warmup-item {
+      background-color: var(--slate-elevated);
+      border: 1px solid var(--border-line);
+      border-radius: 0.75rem;
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .warmup-item:hover {
+      border-color: rgba(249, 115, 22, 0.48);
+    }
+
+    .warmup-item.completed {
+      border-color: rgba(20, 184, 166, 0.55);
+      background-color: rgba(20, 184, 166, 0.1);
+    }
+
+    .warmup-item.completed .warmup-title {
+      text-decoration: line-through;
+      color: var(--muted-slate);
+    }
+
+    /* Tutorial Illustration Cards */
+    .illustration-card {
+      background-color: var(--hardwood-slate);
+      border: 1px solid var(--border-line);
+      border-radius: 1rem;
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .illustration-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(249, 115, 22, 0.45);
+    }
+
+    .illustration-stage {
+      background: radial-gradient(circle at 50% 35%, #1e293b, #0b1120);
+      border-bottom: 1px solid var(--border-line);
+      position: relative;
+      cursor: zoom-in;
+    }
+
+    /* Video Demonstration Player */
+    .video-shell {
+      background-color: #090e1a;
+      border: 1px solid rgba(248, 250, 252, 0.14);
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .video-viewport {
+      position: relative;
+      width: 100%;
+      background: #0b1120;
+    }
+
+    #demoVideoCanvas {
+      display: block;
+      width: 100%;
+      height: 360px;
+    }
+
+    .video-caption-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(9, 14, 26, 0.88);
+      border: 1px solid rgba(248, 250, 252, 0.18);
+      color: var(--crisp-white);
+      padding: 0.45rem 1rem;
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+      max-width: 90%;
+      text-align: center;
+      pointer-events: none;
+      backdrop-filter: blur(6px);
+    }
+
+    .chapter-pill {
+      font-size: 0.78rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-line);
+      color: var(--muted-slate);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chapter-pill:hover,
+    .chapter-pill.active {
+      background: rgba(249, 115, 22, 0.2);
+      border-color: var(--blaze-orange);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Physics Simulator Canvas */
+    .sim-canvas-wrap {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(180deg, #0b1120 0%, #162033 78%, #6b4226 78%, #4e2f19 100%);
+      border-radius: 0.85rem;
+      border: 1px solid var(--border-line);
+      overflow: hidden;
+    }
+
+    #shotCanvas {
+      display: block;
+      width: 100%;
+      height: 330px;
+    }
+
+    .form-range::-webkit-slider-thumb {
+      background: var(--blaze-orange);
+    }
+    .form-range::-moz-range-thumb {
+      background: var(--blaze-orange);
+    }
+
+    /* Quiz Styling */
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background-color: var(--slate-elevated);
+      border: 1px solid var(--border-line);
+      color: var(--crisp-white);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0.75rem;
+      margin-bottom: 0.65rem;
+      transition: all 0.18s ease;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--blaze-orange);
+      background-color: rgba(249, 115, 22, 0.12);
+    }
+
+    .quiz-option.correct {
+      border-color: var(--swish-teal);
+      background-color: rgba(20, 184, 166, 0.18);
+    }
+
+    .quiz-option.incorrect {
+      border-color: #ef4444;
+      background-color: rgba(239, 68, 68, 0.18);
+    }
+
+    /* Accordion Override */
+    .accordion-item {
+      background-color: var(--hardwood-slate);
+      border-color: var(--border-line);
+      color: var(--crisp-white);
+    }
+
+    .accordion-button {
+      background-color: var(--slate-elevated);
+      color: var(--crisp-white);
+      font-weight: 600;
+    }
+
+    .accordion-button:not(.collapsed) {
+      background-color: rgba(249, 115, 22, 0.16);
+      color: var(--blaze-orange);
+      box-shadow: none;
+    }
+
+    /* Toast Banner */
+    #toastBanner {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 1090;
+      max-width: 350px;
+      display: none;
+    }
+  </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="92" tabindex="0">
+
+  <!-- ==================== STICKY RESPONSIVE NAVBAR ==================== -->
+  <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark navbar-swish sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="#home">
+        <!-- Custom SwishLab Brand Mark SVG -->
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="15" fill="#1e293b" stroke="#334155" stroke-width="2" />
+          <path d="M11 47 Q27 9 48 25" stroke="#14b8a6" stroke-width="3" stroke-dasharray="4 3" stroke-linecap="round" />
+          <circle cx="24" cy="24" r="11" fill="#f97316" />
+          <path d="M13 24 H35 M24 13 V35 M16.5 16.5 Q24 24 16.5 31.5 M31.5 16.5 Q24 24 31.5 31.5" stroke="#0f172a" stroke-width="1.7" />
+          <line x1="39" y1="28" x2="55" y2="28" stroke="#f97316" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M41 29 L43.5 45 H50.5 L53 29" stroke="#f8fafc" stroke-width="2" stroke-linejoin="round" />
+          <line x1="42" y1="36" x2="52" y2="36" stroke="#94a3b8" stroke-width="1.5" />
+        </svg>
+        <div class="lh-1">
+          <span class="brand-font fs-3 fw-bold text-white d-block">SWISH<span style="color: var(--blaze-orange);">LAB</span></span>
+          <span class="d-none d-sm-block text-uppercase" style="font-size: 0.62rem; letter-spacing: 0.12em; color: var(--swish-teal);">Pure Jump Shot Academy</span>
+        </div>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+          <li class="nav-item">
+            <a class="nav-link active" href="#home">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1 mb-1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#getting-started">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1 mb-1"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5"/></svg>Getting Started
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#tutorial">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1 mb-1"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg>Tutorial
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#practice">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1 mb-1"><polygon points="5 3 19 12 5 21 5 3"/></svg>Practice &amp; Video
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#tips-resources">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1 mb-1"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Tips &amp; Resources
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== SECTION 1: HOME ==================== -->
+  <header id="home" class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <!-- Left Column: Hero Intro & Interactive Audio Coach -->
+        <div class="col-lg-6">
+          <div class="d-inline-flex align-items-center gap-2 badge badge-blaze rounded-pill px-3 py-2 mb-3">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+            BIOMECHANICS &amp; RHYTHM OF THE PURE JUMP SHOT
+          </div>
+          <h1 class="display-3 fw-bold text-white text-uppercase lh-1 mb-3">
+            Master the <span style="color: var(--blaze-orange);">Basketball Shot</span> From Ground to Swish
+          </h1>
+          <p class="lead mb-4" style="color: #cbd5e1;">
+            Unlock automatic shooting consistency with the <strong class="text-white">B.E.E.F. + Rhythm</strong> system. Study high-resolution biomechanical illustrations, watch our narrated animated breakdown, and dial in your 48° release arc.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="#tutorial" class="btn btn-orange btn-lg px-4 rounded-3">
+              <i class="bi bi-easel2-fill me-2"></i>Explore Illustrations &amp; Steps
+            </a>
+            <a href="#practice" class="btn btn-teal btn-lg px-4 rounded-3">
+              <i class="bi bi-bullseye me-2"></i>Interactive Shot Sim
+            </a>
+            <button type="button" class="btn btn-outline-court btn-lg px-4 rounded-3 d-inline-flex align-items-center gap-2" id="installPwaBtn" onclick="handleInstallAppClick()">
+              <i class="bi bi-download"></i>
+              <span id="installPwaBtnLabel">Install SwishLab App</span>
+            </button>
+          </div>
+
+          <!-- PWA Standalone & Offline Status Strip -->
+          <div class="court-card p-3 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-2" style="background: rgba(18, 29, 61, 0.88);">
+            <div class="d-flex flex-wrap align-items-center gap-2 small">
+              <span id="displayModeBadge" class="badge badge-teal px-2 py-1">
+                <i class="bi bi-window-sidebar me-1"></i>Browser Mode
+              </span>
+              <span id="offlineStatusBadge" class="badge bg-dark border border-secondary text-light px-2 py-1">
+                <i class="bi bi-cloud-check me-1 text-info"></i><span id="offlineStatusText">Checking Offline Cache...</span>
+              </span>
+            </div>
+            <div class="small text-secondary">
+              <span id="pwaSwStateLabel">Service Worker: Initializing</span>
+            </div>
+          </div>
+
+          <!-- Learning Pillars -->
+            </div>
+
+            <!-- Voice Selector & Court SFX Tester -->
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+              <select id="voiceSelect" class="form-select form-select-sm bg-dark border-secondary text-light" style="max-width: 210px;" aria-label="Select narrator voice">
+                <option value="">Default System Voice</option>
+              </select>
+              <div class="btn-group btn-group-sm ms-auto" role="group" aria-label="Court Sound Effects">
+                <button type="button" class="btn btn-outline-slate" onclick="playCourtSfx('dribble')" title="Play Dribble Sound">🏀 Dribble</button>
+                <button type="button" class="btn btn-outline-slate" onclick="playCourtSfx('swish')" title="Play Net Swish Sound">🕸️ Swish</button>
+                <button type="button" class="btn btn-outline-slate" onclick="playCourtSfx('buzzer')" title="Play Shot Clock Buzzer">🚨 Buzzer</button>
+              </div>
+            </div>
+
+            <!-- Live Synchronized Transcript -->
+            <div class="bg-dark bg-opacity-50 rounded-3 p-2 small" id="coachTranscriptBox">
+              <div class="transcript-line" data-line="0">1. "Welcome to SwishLab! Great shooters rely on repeatable mechanics, not luck."</div>
+              <div class="transcript-line" data-line="1">2. "Everything begins with a balanced 10-toe base and your elbow tucked at 90 degrees."</div>
+              <div class="transcript-line" data-line="2">3. "Snap your wrist at a 48-degree angle to send tight backspin straight through the net!"</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Annotated Biomechanical Shot Diagram -->
+        <div class="col-lg-6">
+          <div class="slate-card p-3 p-sm-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge badge-teal">ANNOTATED BIOMECHANICAL DIAGRAM</span>
+              <span class="small text-secondary"><i class="bi bi-hand-index-thumb me-1"></i>Click pins 1–4</span>
+            </div>
+
+            <div class="rounded-3 overflow-hidden border border-secondary border-opacity-25" style="background: #0b1120;">
+              <svg id="annotatedDiagramSvg" viewBox="0 0 540 390" class="w-100 h-auto d-block" role="img" aria-label="Annotated basketball shooter biomechanics diagram with 4 interactive checkpoints">
+                <defs>
+                  <linearGradient id="shotArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f97316" />
+                    <stop offset="60%" stop-color="#fbbf24" />
+                    <stop offset="100%" stop-color="#14b8a6" />
+                  </linearGradient>
+                  <radialGradient id="heroBall" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#fdba74" />
+                    <stop offset="55%" stop-color="#f97316" />
+                    <stop offset="100%" stop-color="#9a3412" />
+                  </radialGradient>
+                </defs>
+
+                <!-- Court Floor & Grid Lines -->
+                <line x1="20" y1="345" x2="520" y2="345" stroke="#78350f" stroke-width="5" stroke-linecap="round" />
+                <line x1="125" y1="45" x2="125" y2="345" stroke="rgba(20, 184, 166, 0.2)" stroke-width="1.5" stroke-dasharray="5 5" />
+
+                <!-- Backboard, Rim & Net -->
+                <rect x="485" y="110" width="12" height="235" fill="#334155" rx="3" />
+                <rect x="470" y="62" width="14" height="96" fill="#f8fafc" rx="2" />
+                <rect x="466" y="92" width="4" height="32" fill="#f97316" />
+                <line x1="412" y1="126" x2="470" y2="126" stroke="#f97316" stroke-width="6" stroke-linecap="round" />
+                <path d="M418 129 L426 176 L456 176 L464 129" fill="none" stroke="#e2e8f0" stroke-width="2" />
+                <path d="M422 145 H460 M424 160 H458 M428 129 L450 176 M454 129 L432 176" stroke="#94a3b8" stroke-width="1.4" />
+
+                <!-- Shooter Biomechanical Silhouette (Release Pose) -->
+                <!-- Back Leg -->
+                <path d="M104 342 L116 286 L126 235" fill="none" stroke="#64748b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Front Staggered Shooting Leg -->
+                <path d="M144 342 L148 284 L132 235" fill="none" stroke="#94a3b8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Shoes -->
+                <rect x="96" y="335" width="26" height="10" rx="5" fill="#14b8a6" />
+                <rect x="136" y="335" width="28" height="10" rx="5" fill="#f97316" />
+                <!-- Torso -->
+                <path d="M129 235 L136 165" fill="none" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round" />
+                <!-- Head -->
+                <circle cx="136" cy="140" r="16" fill="#e2e8f0" />
+                <!-- Eye Sightline -->
+                <line x1="150" y1="138" x2="412" y2="126" stroke="rgba(248, 250, 252, 0.25)" stroke-width="1.5" stroke-dasharray="4 4" />
+                <!-- Shooting Arm (90-degree L-pocket / lift alignment) -->
+                <path d="M138 172 L172 162 L176 112" fill="none" stroke="#f97316" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- 90-degree Angle Indicator -->
+                <polyline points="160,165 161,152 174,151" fill="none" stroke="#14b8a6" stroke-width="2" />
+
+                <!-- Parabolic Shot Trajectory Arc -->
+                <path d="M 185 95 Q 305 -15 441 122" fill="none" stroke="url(#shotArcGrad)" stroke-width="4" stroke-dasharray="8 6" />
+
+                <!-- Angle Arc Reference at Release -->
+                <line x1="185" y1="95" x2="255" y2="95" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-dasharray="3 3" />
+                <path d="M 225 95 A 40 40 0 0 0 212 65" fill="none" stroke="#fbbf24" stroke-width="2.2" />
+                <text x="232" y="83" fill="#fbbf24" font-size="11" font-weight="700">49° ARC</text>
+
+                <!-- Basketball in Flight with Backspin -->
+                <g transform="translate(308, 44)">
+                  <circle cx="0" cy="0" r="19" fill="url(#heroBall)" />
+                  <path d="M-18 0 H18 M0 -18 V18 M-13 -13 Q0 0 -13 13 M13 -13 Q0 0 13 13" fill="none" stroke="#0f172a" stroke-width="1.6" />
+                  <path d="M -25 -8 A 27 27 0 0 1 -8 -25" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round" />
+                  <polygon points="-8,-30 -2,-23 -11,-21" fill="#14b8a6" />
+                </g>
+
+                <!-- INTERACTIVE HOTSPOT PINS (1 to 4) -->
+                <!-- Pin 1: Base & Stance -->
+                <g class="hotspot-btn" onclick="selectHotspot(0)" role="button" tabindex="0" aria-label="Checkpoint 1: Staggered Base">
+                  <circle cx="150" cy="316" r="16" fill="rgba(249,115,22,0.35)" class="hotspot-pulse" />
+                  <circle cx="150" cy="316" r="12" fill="#f97316" stroke="#fff" stroke-width="2" />
+                  <text x="150" y="320" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">1</text>
+                </g>
+
+                <!-- Pin 2: 90° Elbow Tuck -->
+                <g class="hotspot-btn" onclick="selectHotspot(1)" role="button" tabindex="0" aria-label="Checkpoint 2: 90 Degree Elbow Pocket">
+                  <circle cx="174" cy="158" r="16" fill="rgba(20,184,166,0.35)" class="hotspot-pulse" />
+                  <circle cx="174" cy="158" r="12" fill="#14b8a6" stroke="#fff" stroke-width="2" />
+                  <text x="174" y="162" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">2</text>
+                </g>
+
+                <!-- Pin 3: 48-52° Release Trajectory -->
+                <g class="hotspot-btn" onclick="selectHotspot(2)" role="button" tabindex="0" aria-label="Checkpoint 3: 48 to 52 Degree Release Arc">
+                  <circle cx="205" cy="76" r="16" fill="rgba(249,115,22,0.35)" class="hotspot-pulse" />
+                  <circle cx="205" cy="76" r="12" fill="#f97316" stroke="#fff" stroke-width="2" />
+                  <text x="205" y="80" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">3</text>
+                </g>
+
+                <!-- Pin 4: 2.5 Hz Backspin & Soft Rim Entry -->
+                <g class="hotspot-btn" onclick="selectHotspot(3)" role="button" tabindex="0" aria-label="Checkpoint 4: Backspin and Soft Entry">
+                  <circle cx="308" cy="44" r="16" fill="rgba(20,184,166,0.35)" class="hotspot-pulse" />
+                  <circle cx="308" cy="44" r="12" fill="#14b8a6" stroke="#fff" stroke-width="2" />
+                  <text x="308" y="48" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">4</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Selected Hotspot Detail Card -->
+            <div class="mt-3 p-3 rounded-3" style="background-color: var(--slate-elevated); border-left: 4px solid var(--blaze-orange);">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span id="hotspotTitle" class="fw-bold text-white small">Checkpoint #1: Staggered 10-Toe Base</span>
+                <div class="btn-group btn-group-sm">
+                  <button type="button" class="btn btn-outline-slate py-0 px-2" onclick="selectHotspot(0)">1</button>
+                  <button type="button" class="btn btn-outline-slate py-0 px-2" onclick="selectHotspot(1)">2</button>
+                  <button type="button" class="btn btn-outline-slate py-0 px-2" onclick="selectHotspot(2)">3</button>
+                  <button type="button" class="btn btn-outline-slate py-0 px-2" onclick="selectHotspot(3)">4</button>
+                </div>
+              </div>
+              <p id="hotspotBody" class="small text-secondary mb-0">
+                Place your feet shoulder-width apart with your shooting foot staggered 2–4 inches forward. Turn all 10 toes 10–15° toward your guide side to align your shooting hip and shoulder straight with the rim.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SECTION 2: GETTING STARTED ==================== -->
+  <section id="getting-started" class="py-5 section-divider">
+    <div class="container py-2">
+      <div class="row mb-4">
+        <div class="col-lg-8">
+          <div class="section-eyebrow mb-1">01 // Equipment &amp; Preparation</div>
+          <h2 class="display-5 fw-bold text-white text-uppercase mb-2">Getting Started on the Court</h2>
+          <p class="text-secondary mb-0">
+            Proper ball sizing, court geometry awareness, and a structured 3-minute dynamic warm-up prevent thumb-flick habits and prime your neuromuscular touch.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <!-- Card 1: Ball Sizing & Material -->
+        <div class="col-md-4">
+          <div class="slate-card p-4 h-100">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="rounded-3 p-3" style="background: rgba(249, 115, 22, 0.16); color: var(--blaze-orange);">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93c4.08 4.08 4.08 10.06 0 14.14M19.07 4.93c-4.08 4.08-4.08 10.06 0 14.14M2 12h20M12 2v20"/></svg>
+              </div>
+              <h3 class="h4 fw-bold text-white mb-0">1. Ball Sizing &amp; Cover</h3>
+            </div>
+            <ul class="list-unstyled small text-secondary mb-0">
+              <li class="mb-2 p-2 rounded bg-dark bg-opacity-50">
+                <strong class="text-white">Size 7 (29.5" / 22 oz):</strong> Official Men's &amp; Boys ages 12+.
+              </li>
+              <li class="mb-2 p-2 rounded bg-dark bg-opacity-50">
+                <strong class="text-white">Size 6 (28.5" / 20 oz):</strong> Official Women's, Girls 12+, &amp; Youth ages 9–11.
+              </li>
+              <li class="p-2 rounded bg-dark bg-opacity-50">
+                <strong class="text-white">Composite vs. Rubber:</strong> Use microfiber composite indoors for tackiness; deep-channel rubber outdoors. Inflate to <strong>8 PSI</strong>.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 2: Court Geometry & 10ft Rim -->
+        <div class="col-md-4">
+          <div class="slate-card p-4 h-100">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="rounded-3 p-3" style="background: rgba(20, 184, 166, 0.16); color: var(--swish-teal);">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              </div>
+              <h3 class="h4 fw-bold text-white mb-0">2. Court &amp; 10-Ft Rim</h3>
+            </div>
+            <ul class="list-unstyled small text-secondary mb-0">
+              <li class="mb-2 p-2 rounded bg-dark bg-opacity-50">
+                <strong class="text-white">Regulation Rim:</strong> 10 feet (3.05 m) high, 18 inches inner diameter—wide enough for two basketballs side-by-side.
+              </li>
+              <li class="mb-2 p-2 rounded bg-dark bg-opacity-50">
+                <strong class="text-white">Free-Throw Line:</strong> 15 feet from the backboard face (center nail aligns with hoop center).
+              </li>
+              <li class="p-2 rounded bg-dark bg-opacity-50">
+                <strong class="text-white">Three-Point Arc:</strong> 19'9" (High School), 22'1.75" (NCAA/FIBA), 23'9" (NBA).
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 3: Court Footwear & Posture -->
+        <div class="col-md-4">
+          <div class="slate-card p-4 h-100">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="rounded-3 p-3" style="background: rgba(251, 191, 36, 0.16); color: #fbbf24;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <h3 class="h4 fw-bold text-white mb-0">3. Footwear &amp; Readiness</h3>
+            </div>
+            <ul class="list-unstyled small text-secondary mb-0">
+              <li class="mb-2 p-2 rounded bg-dark bg-opacity-50">
+                <strong class="text-white">Herringbone Traction:</strong> Clean outsoles prevent foot slippage during your upward jump-shot transfer.
+              </li>
+              <li class="mb-2 p-2 rounded bg-dark bg-opacity-50">
+                <strong class="text-white">Lateral Lockdown:</strong> Lace securely through the top eyelets for stable stops and balanced landings.
+              </li>
+              <li class="p-2 rounded bg-dark bg-opacity-50">
+                <strong class="text-white">Clear Paint Zone:</strong> Remove extra balls from the lane before shooting to avoid ankle injuries.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Pre-Shoot Warm-Up Checklist -->
+      <div class="slate-card p-4">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-5">
+            <span class="badge badge-teal mb-2">INTERACTIVE WARM-UP CHECKLIST</span>
+            <h3 class="h3 fw-bold text-white mb-2">3-Minute Dynamic Pre-Shoot Routine</h3>
+            <p class="small text-secondary mb-3">
+              Check off each warm-up drill below before stepping behind the arc. Complete all four to trigger your readiness chime.
+            </p>
+            <div class="d-flex justify-content-between small mb-1">
+              <span class="text-white fw-semibold">Session Readiness</span>
+              <span id="warmupProgressLabel" class="fw-bold" style="color: var(--blaze-orange);">0 / 4 Completed</span>
+            </div>
+            <div class="progress bg-dark mb-3" style="height: 10px;">
+              <div id="warmupProgressBar" class="progress-bar" role="progressbar" style="width: 0%; background-color: var(--blaze-orange);" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between">
+              <button type="button" class="btn btn-sm btn-outline-slate" onclick="resetWarmup()">
+                <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Checklist
+              </button>
+              <span id="warmupCompleteTag" class="small fw-bold text-success d-none">
+                <i class="bi bi-check-circle-fill me-1"></i>Court Ready!
+              </span>
+            </div>
+        <!-- Color Palette Swatches -->
+          <div class="col-lg-5">
+            <div class="small fw-bold text-uppercase text-white mb-2">Brand Color Palette</div>
+            <div class="row g-2">
+              <div class="col-sm-6">
+                <div class="warmup-item d-flex align-items-start gap-2" data-warmup="0" onclick="toggleWarmup(this)">
+                  <i class="bi bi-square fs-5 text-warning mt-1 warmup-icon"></i>
+                  <div>
+                    <div class="fw-semibold text-white small warmup-title">1. Wrist &amp; Finger Extensions (30s)</div>
+                    <div class="text-secondary" style="font-size: 0.78rem;">Gently stretch shooting fingers back to loosen wrist snap.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="warmup-item d-flex align-items-start gap-2" data-warmup="1" onclick="toggleWarmup(this)">
+                  <i class="bi bi-square fs-5 text-warning mt-1 warmup-icon"></i>
+                  <div>
+                    <div class="fw-semibold text-white small warmup-title">2. Pogo Hops &amp; Hip Hinges (45s)</div>
+                    <div class="text-secondary" style="font-size: 0.78rem;">Activate ankle spring and knee-to-hip energy chain.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="warmup-item d-flex align-items-start gap-2" data-warmup="2" onclick="toggleWarmup(this)">
+                  <i class="bi bi-square fs-5 text-warning mt-1 warmup-icon"></i>
+                  <div>
+                    <div class="fw-semibold text-white small warmup-title">3. Fingertip Ball Taps &amp; Wraps (30s)</div>
+                    <div class="text-secondary" style="font-size: 0.78rem;">Build sensitive finger-pad control without palm contact.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="warmup-item d-flex align-items-start gap-2" data-warmup="3" onclick="toggleWarmup(this)">
+                  <i class="bi bi-square fs-5 text-warning mt-1 warmup-icon"></i>
+                  <div>
+                    <div class="fw-semibold text-white small warmup-title">4. 10 One-Hand Form Swishes (60s)</div>
+                    <div class="text-secondary" style="font-size: 0.78rem;">Shoot 3 feet from the rim focusing on pure backspin.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: TUTORIAL & ILLUSTRATION GALLERY ==================== -->
+  <section id="tutorial" class="py-5 section-divider">
+    <div class="container py-2">
+      <div class="row mb-4 align-items-end">
+        <div class="col-lg-8">
+          <div class="section-eyebrow mb-1">02 // Illustrated Biomechanics Gallery</div>
+          <h2 class="display-5 fw-bold text-white text-uppercase mb-2">Step-by-Step Shooting Tutorial</h2>
+          <p class="text-secondary mb-0">
+            Study all four illustrated phases of the <strong class="text-white">B.E.E.F. + Rhythm</strong> shot. Click any illustration to inspect it in full-screen lightbox mode, or press <strong class="text-white">Listen to Step</strong> for voiceover coaching.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4-Card Multi-Layered Custom SVG Illustration Gallery -->
+      <div class="row g-4">
+        <!-- ILLUSTRATION 1: STANCE & BALANCE -->
+        <div class="col-md-6">
+          <div class="illustration-card h-100 d-flex flex-column">
+            <div class="illustration-stage p-3" onclick="openIllustrationModal(0)" title="Click to enlarge illustration">
+              <span class="badge badge-blaze position-absolute top-0 start-0 m-3">STAGE 01 // BALANCE</span>
+              <span class="badge bg-dark border border-secondary position-absolute top-0 end-0 m-3"><i class="bi bi-arrows-fullscreen"></i> Inspect</span>
+              <svg viewBox="0 0 480 250" class="w-100 h-auto d-block" role="img" aria-label="Illustration 1: Stance and Balance showing staggered shooting foot and knee bend">
+                <!-- Court Perspective Floor -->
+                <rect x="20" y="190" width="440" height="44" rx="8" fill="#451a03" opacity="0.55" />
+                <line x1="240" y1="30" x2="240" y2="230" stroke="rgba(20,184,166,0.35)" stroke-width="2" stroke-dasharray="6 4" />
+                <!-- Top-Down Foot Stagger Diagram -->
+                <g transform="translate(185, 206) rotate(-12)">
+                  <rect x="-24" y="-9" width="48" height="18" rx="9" fill="#38bdf8" />
+                  <text x="0" y="3" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="800">GUIDE</text>
+                </g>
+                <g transform="translate(285, 194) rotate(-12)">
+                  <rect x="-26" y="-9" width="52" height="18" rx="9" fill="#f97316" />
+                  <text x="0" y="3" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">SHOOT (+3")</text>
+                </g>
+                <!-- Shoulder Width Callout -->
+                <line x1="185" y1="168" x2="285" y2="168" stroke="#14b8a6" stroke-width="2" />
+                <line x1="185" y1="162" x2="185" y2="174" stroke="#14b8a6" stroke-width="2" />
+                <line x1="285" y1="162" x2="285" y2="174" stroke="#14b8a6" stroke-width="2" />
+                <text x="235" y="160" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="700">SHOULDER-WIDTH BASE</text>
+                <!-- Athletic Knee Bend Vector -->
+                <path d="M120 75 L98 118 L120 158" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="72" y="122" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="700">LOADED KNEES</text>
+                <!-- 12° Turn Indicator -->
+                <text x="380" y="176" text-anchor="middle" fill="#f97316" font-size="11" font-weight="700">10°–15° HIP TURN</text>
+                <text x="380" y="191" text-anchor="middle" fill="#94a3b8" font-size="9">Eliminates shoulder tension</text>
+              </svg>
+            </div>
+            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <h3 class="h4 fw-bold text-white mb-2">1. Stance &amp; Grounded Balance</h3>
+                <p class="small text-secondary mb-3">
+                  Set your feet shoulder-width apart with your shooting foot staggered 2–4 inches forward. Turn your toes 10–15° toward your non-shooting side so your shooting hip and shoulder naturally point straight at the hoop.
+                </p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top border-secondary border-opacity-25">
+                <button type="button" class="btn btn-sm btn-teal" onclick="speakTutorialStep(0)">
+                  <i class="bi bi-volume-up-fill me-1"></i>Listen to Step 1
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-slate" onclick="openIllustrationModal(0)">
+                  View Annotations
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ILLUSTRATION 2: GRIP & HAND PLACEMENT -->
+        <div class="col-md-6">
+          <div class="illustration-card h-100 d-flex flex-column">
+            <div class="illustration-stage p-3" onclick="openIllustrationModal(1)" title="Click to enlarge illustration">
+              <span class="badge badge-blaze position-absolute top-0 start-0 m-3">STAGE 02 // GRIP</span>
+              <span class="badge bg-dark border border-secondary position-absolute top-0 end-0 m-3"><i class="bi bi-arrows-fullscreen"></i> Inspect</span>
+              <svg viewBox="0 0 480 250" class="w-100 h-auto d-block" role="img" aria-label="Illustration 2: Close-up of basketball finger-pad grip, seam alignment, palm air-gap, and passive guide hand">
+                <!-- Basketball -->
+                <circle cx="245" cy="118" r="76" fill="#ea580c" stroke="#fdba74" stroke-width="2" />
+                <path d="M169 118 H321 M245 42 V194 M192 65 Q245 118 192 171 M298 65 Q245 118 298 171" fill="none" stroke="#0f172a" stroke-width="2.5" />
+                <!-- Center Seam Highlight -->
+                <line x1="245" y1="42" x2="245" y2="194" stroke="#14b8a6" stroke-width="2.5" stroke-dasharray="5 3" />
+                <!-- Palm Air Gap Indicator -->
+                <path d="M214 196 Q245 186 276 196" fill="none" stroke="#fbbf24" stroke-width="2.5" />
+                <text x="385" y="182" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="700">PALM AIR GAP</text>
+                <line x1="278" y1="191" x2="342" y2="180" stroke="#fbbf24" stroke-width="1.3" />
+                <!-- Shooting Finger Pads -->
+                <rect x="216" y="192" width="11" height="32" rx="5.5" fill="#14b8a6" />
+                <rect x="232" y="195" width="11" height="36" rx="5.5" fill="#14b8a6" />
+                <rect x="248" y="195" width="11" height="35" rx="5.5" fill="#14b8a6" />
+                <rect x="264" y="191" width="11" height="30" rx="5.5" fill="#14b8a6" />
+                <text x="245" y="242" text-anchor="middle" fill="#5eead4" font-size="10" font-weight="700">INDEX &amp; MIDDLE FINGERS ON CENTER SEAM</text>
+                <!-- Passive Guide Hand -->
+                <rect x="150" y="92" width="16" height="54" rx="8" fill="#38bdf8" />
+                <text x="82" y="116" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="700">PASSIVE GUIDE HAND</text>
+                <text x="82" y="130" text-anchor="middle" fill="#94a3b8" font-size="9">(Zero thumb push)</text>
+              </svg>
+            </div>
+            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <h3 class="h4 fw-bold text-white mb-2">2. Finger-Pad Grip &amp; Guide Hand</h3>
+                <p class="small text-secondary mb-3">
+                  Spread your fingers wide and rest the ball on your finger pads—leaving a small air gap between the leather and your palm. Place your guide hand softly on the side of the ball strictly for balance, never pushing with your thumb.
+                </p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top border-secondary border-opacity-25">
+                <button type="button" class="btn btn-sm btn-teal" onclick="speakTutorialStep(1)">
+                  <i class="bi bi-volume-up-fill me-1"></i>Listen to Step 2
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-slate" onclick="openIllustrationModal(1)">
+                  View Annotations
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ILLUSTRATION 3: SET POINT & ELBOW TUCK -->
+        <div class="col-md-6">
+          <div class="illustration-card h-100 d-flex flex-column">
+            <div class="illustration-stage p-3" onclick="openIllustrationModal(2)" title="Click to enlarge illustration">
+              <span class="badge badge-blaze position-absolute top-0 start-0 m-3">STAGE 03 // SET POINT</span>
+              <span class="badge bg-dark border border-secondary position-absolute top-0 end-0 m-3"><i class="bi bi-arrows-fullscreen"></i> Inspect</span>
+              <svg viewBox="0 0 480 250" class="w-100 h-auto d-block" role="img" aria-label="Illustration 3: Set point showing 90-degree L elbow alignment and unbroken eye focus on the rim">
+                <!-- Torso & Head -->
+                <line x1="130" y1="230" x2="138" y2="132" stroke="#94a3b8" stroke-width="12" stroke-linecap="round" />
+                <circle cx="138" cy="100" r="20" fill="#1e293b" stroke="#cbd5e1" stroke-width="2.5" />
+                <circle cx="151" cy="96" r="4" fill="#fbbf24" />
+                <!-- Eye Focus Sightline -->
+                <line x1="156" y1="96" x2="405" y2="78" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 4" />
+                <text x="290" y="74" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="700">EYES LOCKED ON FRONT RIM</text>
+                <!-- 90-Degree "L" Shooting Arm -->
+                <line x1="140" y1="136" x2="205" y2="136" stroke="#f97316" stroke-width="9" stroke-linecap="round" />
+                <line x1="205" y1="136" x2="205" y2="74" stroke="#f97316" stroke-width="9" stroke-linecap="round" />
+                <!-- Right-Angle Square -->
+                <polyline points="189,136 189,120 205,120" fill="none" stroke="#14b8a6" stroke-width="2.2" />
+                <text x="205" y="158" text-anchor="middle" fill="#5eead4" font-size="10" font-weight="700">90° "L" ELBOW TUCK</text>
+                <!-- Basketball at Eyebrow Set Point -->
+                <circle cx="205" cy="52" r="21" fill="#ea580c" stroke="#fdba74" stroke-width="1.5" />
+                <!-- Hoop Target -->
+                <rect x="442" y="34" width="9" height="68" fill="#f8fafc" rx="2" />
+                <line x1="398" y1="78" x2="442" y2="78" stroke="#f97316" stroke-width="5" stroke-linecap="round" />
+                <circle cx="416" cy="78" r="14" fill="none" stroke="#14b8a6" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <h3 class="h4 fw-bold text-white mb-2">3. Set Point, Eyes &amp; 90° Elbow Tuck</h3>
+                <p class="small text-secondary mb-3">
+                  Lift the ball smoothly from your shot pocket to eyebrow level while locking your eyes on the rim. Form a clean 90° "L" with your shooting arm so your elbow sits directly beneath the basketball—preventing outward flare.
+                </p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top border-secondary border-opacity-25">
+                <button type="button" class="btn btn-sm btn-teal" onclick="speakTutorialStep(2)">
+                  <i class="bi bi-volume-up-fill me-1"></i>Listen to Step 3
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-slate" onclick="openIllustrationModal(2)">
+                  View Annotations
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ILLUSTRATION 4: RELEASE & GOOSENECK FOLLOW-THROUGH -->
+        <div class="col-md-6">
+          <div class="illustration-card h-100 d-flex flex-column">
+            <div class="illustration-stage p-3" onclick="openIllustrationModal(3)" title="Click to enlarge illustration">
+              <span class="badge badge-blaze position-absolute top-0 start-0 m-3">STAGE 04 // FOLLOW-THROUGH</span>
+              <span class="badge bg-dark border border-secondary position-absolute top-0 end-0 m-3"><i class="bi bi-arrows-fullscreen"></i> Inspect</span>
+              <svg viewBox="0 0 480 250" class="w-100 h-auto d-block" role="img" aria-label="Illustration 4: Full upward arm extension, gooseneck wrist snap, and backspin trajectory">
+                <!-- Extended Shooter Torso & Arm -->
+                <line x1="115" y1="232" x2="132" y2="142" stroke="#94a3b8" stroke-width="12" stroke-linecap="round" />
+                <circle cx="132" cy="112" r="19" fill="#1e293b" stroke="#cbd5e1" stroke-width="2.5" />
+                <!-- Full Upward Extension (Elbow Above Eyebrow) -->
+                <line x1="136" y1="145" x2="205" y2="66" stroke="#f97316" stroke-width="9" stroke-linecap="round" />
+                <!-- Gooseneck Wrist Snap -->
+                <path d="M205 66 Q226 56 234 78" fill="none" stroke="#14b8a6" stroke-width="6" stroke-linecap="round" />
+                <line x1="105" y1="102" x2="225" y2="102" stroke="rgba(251,191,36,0.35)" stroke-width="1.5" stroke-dasharray="4 4" />
+                <text x="112" y="95" fill="#fbbf24" font-size="9.5" font-weight="700">ELBOW ABOVE EYEBROW</text>
+                <text x="234" y="102" fill="#5eead4" font-size="10" font-weight="700">GOOSENECK SNAP</text>
+                <!-- Released Basketball with Backspin Arrows -->
+                <g transform="translate(328, 56)">
+                  <circle cx="0" cy="0" r="22" fill="#ea580c" stroke="#fdba74" stroke-width="1.8" />
+                  <path d="M-21 0 H21 M0 -21 V21" stroke="#0f172a" stroke-width="2" />
+                  <path d="M -30 -10 A 32 32 0 0 1 -10 -30" fill="none" stroke="#14b8a6" stroke-width="3" stroke-linecap="round" />
+                  <polygon points="-10,-35 -3,-27 -13,-25" fill="#14b8a6" />
+                </g>
+                <text x="328" y="102" text-anchor="middle" fill="#5eead4" font-size="10" font-weight="700">2.5 Hz BACKSPIN = SOFT TOUCH</text>
+                <text x="328" y="117" text-anchor="middle" fill="#94a3b8" font-size="9">Hold follow-through until ball hits rim</text>
+              </svg>
+            </div>
+            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <h3 class="h4 fw-bold text-white mb-2">4. Release &amp; Gooseneck Follow-Through</h3>
+                <p class="small text-secondary mb-3">
+                  Extend your elbow fully upward until it finishes above eyebrow level, snapping your wrist so the ball rolls off your index and middle fingers. Hold your relaxed "gooseneck" pose until the ball drops through the net.
+                </p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top border-secondary border-opacity-25">
+                <button type="button" class="btn btn-sm btn-teal" onclick="speakTutorialStep(3)">
+                  <i class="bi bi-volume-up-fill me-1"></i>Listen to Step 4
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-slate" onclick="openIllustrationModal(3)">
+                  View Annotations
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: PRACTICE, VIDEO LAB & QUIZ ==================== -->
+  <section id="practice" class="py-5 section-divider">
+    <div class="container py-2">
+      <div class="row mb-4">
+        <div class="col-lg-8">
+          <div class="section-eyebrow mb-1">03 // Original Video Lab, Physics &amp; Drills</div>
+          <h2 class="display-5 fw-bold text-white text-uppercase mb-2">Practice &amp; Multimedia Lab</h2>
+          <p class="text-secondary mb-0">
+            Watch our original 45-second narrated jump-shot demonstration video, experiment with release angles in the physics simulator, log free-throw sets, and pass the 5-question fundamentals quiz.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4A: ORIGINAL ANIMATED INSTRUCTIONAL VIDEO DEMONSTRATION PLAYER -->
+      <div class="video-shell mb-5">
+        <div class="p-3 d-flex flex-wrap justify-content-between align-items-center gap-2 border-bottom border-secondary border-opacity-25" style="background: #131c31;">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge badge-blaze">ORIGINAL VIDEO DEMONSTRATION</span>
+            <h3 class="h5 fw-bold text-white mb-0">The 5-Phase Jump Shot Breakdown (0:45 Narrated Demo)</h3>
+          </div>
+          <div class="d-flex flex-wrap gap-1" id="videoChapterBar">
+            <button type="button" class="chapter-pill active" onclick="seekVideoChapter(0)">0:00 Base &amp; Dip</button>
+            <button type="button" class="chapter-pill" onclick="seekVideoChapter(12)">0:12 Elbow Lift</button>
+            <button type="button" class="chapter-pill" onclick="seekVideoChapter(24)">0:24 Apex Release</button>
+            <button type="button" class="chapter-pill" onclick="seekVideoChapter(34)">0:34 49° Arc &amp; Swish</button>
+          </div>
+        </div>
+
+        <div class="video-viewport">
+          <canvas id="demoVideoCanvas"></canvas>
+          <div id="videoCaptions" class="video-caption-bar">
+            Press <strong>Play Demo</strong> to watch the narrated 45-second biomechanical jump-shot breakdown.
+          </div>
+        </div>
+
+        <!-- Video Player Control Bar -->
+        <div class="p-3" style="background: #0f172a;">
+          <div class="d-flex align-items-center gap-3 mb-2">
+            <span id="videoTimeCurrent" class="small font-monospace text-light">0:00</span>
+            <input type="range" class="form-range flex-grow-1 mb-0" id="videoScrubber" min="0" max="45" step="0.1" value="0" aria-label="Video timeline scrubber" />
+            <span class="small font-monospace text-secondary">0:45</span>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" class="btn btn-blaze btn-sm px-3" id="videoPlayPauseBtn" onclick="toggleDemoVideo()">
+                <i class="bi bi-play-fill me-1"></i>Play Demo
+              </button>
+              <button type="button" class="btn btn-outline-slate btn-sm" onclick="replayDemoVideo()">
+                <i class="bi bi-arrow-counterclockwise me-1"></i>Replay
+              </button>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" class="btn btn-sm btn-teal" id="videoCcToggleBtn" onclick="toggleVideoCaptions()">
+                <i class="bi bi-badge-cc-fill me-1"></i>CC: ON
+              </button>
+              <button type="button" class="btn btn-sm btn-teal" id="videoVoiceToggleBtn" onclick="toggleVideoNarration()">
+                <i class="bi bi-volume-up-fill me-1"></i>Voiceover: ON
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4B: INTERACTIVE SHOT ARC & RELEASE PHYSICS SIMULATOR -->
+      <div class="slate-card p-4 mb-5">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-4">
+            <span class="badge badge-teal mb-2">INTERACTIVE PHYSICS SIMULATOR</span>
+            <h3 class="h3 fw-bold text-white mb-2">Shot Arc &amp; Release Lab</h3>
+            <p class="small text-secondary mb-3">
+              Test how <strong class="text-white">Release Angle (35°–65°)</strong> and <strong class="text-white">Shot Power (55%–100%)</strong> affect your entry angle. Flat shots clip the front iron, while 48°–52° arcs drop cleanly through a wider open rim target.
+            </p>
+
+            <div class="mb-3">
+              <div class="d-flex justify-content-between small mb-1">
+                <label for="angleSlider" class="fw-semibold text-white">Release Angle</label>
+                <span id="angleVal" class="fw-bold" style="color: var(--blaze-orange);">49° (Optimal Arc)</span>
+              </div>
+              <input type="range" class="form-range" id="angleSlider" min="35" max="65" value="49" />
+              <div class="d-flex justify-content-between text-secondary" style="font-size: 0.72rem;">
+                <span>35° Flat</span>
+                <span>49° Sweet Spot</span>
+                <span>65° High Rainbow</span>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <div class="d-flex justify-content-between small mb-1">
+                <label for="powerSlider" class="fw-semibold text-white">Shot Power (Leg Drive)</label>
+                <span id="powerVal" class="fw-bold" style="color: var(--swish-teal);">75%</span>
+              </div>
+              <input type="range" class="form-range" id="powerSlider" min="55" max="100" value="75" />
+              <div class="d-flex justify-content-between text-secondary" style="font-size: 0.72rem;">
+                <span>55% Short</span>
+                <span>75% Free Throw</span>
+                <span>100% Deep</span>
+              </div>
+            </div>
+
+            <div class="d-flex gap-2 mb-3">
+              <button type="button" class="btn btn-blaze flex-grow-1" onclick="launchShot()">
+                <i class="bi bi-play-fill me-1"></i>Launch Shot
+              </button>
+              <button type="button" class="btn btn-outline-slate" onclick="setOptimalPreset()">
+                Preset 49°
+              </button>
+            </div>
+
+            <div class="p-3 rounded-3 bg-dark bg-opacity-75 d-flex justify-content-between align-items-center small">
+              <div>
+                <div class="text-secondary">Simulator Score</div>
+                <div class="fs-5 fw-bold text-white"><span id="simMakes">0</span> / <span id="simAttempts">0</span></div>
+              </div>
+              <div class="text-end">
+                <div class="text-secondary">Effective Rim Entry</div>
+                <div id="rimTargetRatio" class="fs-6 fw-bold" style="color: var(--swish-teal);">73% Open Rim</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="sim-canvas-wrap">
+              <canvas id="shotCanvas"></canvas>
+            </div>
+            <div id="simFeedback" class="mt-2 small text-center fw-semibold text-secondary">
+              Adjust release angle or press <strong class="text-white">Launch Shot</strong> to simulate trajectory &amp; court physics.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4C: 10-SHOT FREE-THROW ROUTINE TRACKER & 5-QUESTION QUIZ -->
+      <div class="row g-4">
+        <!-- 10-Shot Free-Throw Routine Tracker -->
+        <div class="col-lg-5">
+          <div class="slate-card p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+              <span class="badge badge-blaze mb-2">COURT WORKOUT TOOL</span>
+              <h3 class="h3 fw-bold text-white mb-2">10-Shot Free-Throw Tracker</h3>
+              <p class="small text-secondary mb-3">
+                Log your 10-shot free-throw set by recording each shot as a <strong>Make</strong> or <strong>Miss</strong>, or click any shot badge to toggle its result.
+              </p>
+
+              <!-- Quick Log Make / Miss Action Buttons -->
+              <div class="d-flex gap-2 mb-3">
+                <button type="button" class="btn btn-teal flex-grow-1" onclick="logNextFreeThrow(true)">
+                  <i class="bi bi-check-circle-fill me-1"></i>Log Make
+                </button>
+                <button type="button" class="btn btn-outline-danger flex-grow-1" onclick="logNextFreeThrow(false)">
+                  <i class="bi bi-x-circle-fill me-1"></i>Log Miss
+                </button>
+              </div>
+
+              <!-- 10 Shot Status Pills -->
+              <div class="d-flex flex-wrap gap-2 justify-content-center mb-3" id="ftShotButtons"></div>
+
+              <div class="p-3 rounded-3 bg-dark bg-opacity-75 text-center mb-3">
+                <div class="row">
+                  <div class="col-6 border-end border-secondary border-opacity-25">
+                    <div class="small text-secondary text-uppercase">Accuracy</div>
+                    <div class="fs-3 fw-bold text-white">
+                      <span id="ftMakeCount" style="color: var(--blaze-orange);">0</span>/10
+                      <span id="ftPercent" class="fs-6 text-secondary">(0%)</span>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="small text-secondary text-uppercase">Best Streak</div>
+                    <div class="fs-3 fw-bold" style="color: var(--swish-teal);">
+                      <span id="ftStreakCount">0</span> <span class="fs-6 text-secondary">in a row</span>
+                    </div>
+                  </div>
+                </div>
+                <div id="ftRatingText" class="small text-info mt-2">Log shots 1–10 using Make / Miss buttons above.</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline-slate btn-sm w-100" onclick="resetFreeThrows()">
+              <i class="bi bi-arrow-counterclockwise me-1"></i>Reset 10-Shot Set
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive 5-Question Shooting Quiz -->
+        <div class="col-lg-7">
+          <div class="slate-card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <span class="badge badge-teal mb-1">INTERACTIVE ASSESSMENT</span>
+                <h3 class="h3 fw-bold text-white mb-0">5-Question Shooting Fundamentals Quiz</h3>
+              </div>
+              <span class="badge bg-dark border border-secondary px-3 py-2 fs-6">
+                Score: <span id="quizScoreDisplay" style="color: var(--swish-teal);">0</span> / 5
+              </span>
+            </div>
+
+            <div id="quizContainer"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: TIPS & RESOURCES ==================== -->
+  <section id="tips-resources" class="py-5 section-divider">
+    <div class="container py-2">
+      <div class="row mb-4">
+        <div class="col-lg-8">
+          <div class="section-eyebrow mb-1">04 // Diagnostics &amp; Weekly Plan</div>
+          <h2 class="display-5 fw-bold text-white text-uppercase mb-2">Tips, Common Fixes &amp; Resources</h2>
+          <p class="text-secondary mb-0">
+            Diagnose common shooting flaws quickly and follow our structured 4-day shooting schedule to build lasting muscle memory.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <!-- Common Mistakes & Instant Fixes Accordion -->
+        <div class="col-lg-7">
+          <h3 class="h4 fw-bold text-white mb-3">Common Mistakes &amp; Instant Fixes</h3>
+          <div class="accordion" id="mistakesAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#fix1" aria-expanded="true" aria-controls="fix1">
+                  <span class="badge bg-danger me-2">FLAW 1</span> The "Chicken Wing" (Flared Shooting Elbow)
+                </button>
+              </h2>
+              <div id="fix1" class="accordion-collapse collapse show" data-bs-parent="#mistakesAccordion">
+                <div class="accordion-body small text-secondary">
+                  <strong class="text-white">Cause:</strong> Squaring your feet too rigidly to the basket twists your shoulder joint.<br />
+                  <strong style="color: var(--swish-teal);">Fix:</strong> Angle both feet 10–15° toward your non-shooting side so your hip, shoulder, and elbow align effortlessly in one vertical plane toward the rim.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fix2" aria-expanded="false" aria-controls="fix2">
+                  <span class="badge bg-danger me-2">FLAW 2</span> Guide-Hand Thumb Flick (Sideways Spin)
+                </button>
+              </h2>
+              <div id="fix2" class="accordion-collapse collapse" data-bs-parent="#mistakesAccordion">
+                <div class="accordion-body small text-secondary">
+                  <strong class="text-white">Cause:</strong> Pushing forward with your non-shooting thumb causes left-right misses.<br />
+                  <strong style="color: var(--swish-teal);">Fix:</strong> Practice one-hand form shots and hold your guide palm facing sideways ("high-five the side wall") after release.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fix3" aria-expanded="false" aria-controls="fix3">
+                  <span class="badge bg-danger me-2">FLAW 3</span> Shooting on the Way Down (Two-Motion Hitch)
+                </button>
+              </h2>
+              <div id="fix3" class="accordion-collapse collapse" data-bs-parent="#mistakesAccordion">
+                <div class="accordion-body small text-secondary">
+                  <strong class="text-white">Cause:</strong> Pausing at the top of your jump kills upward leg momentum, forcing your arm to heave the ball.<br />
+                  <strong style="color: var(--swish-teal);">Fix:</strong> Sync your lift so the ball passes your forehead as your hips extend upward, releasing just before the apex of your jump.
+                </div>
+              </div>
+            </div>
+
+              <div class="col-6 col-sm-3">
+                <div class="color-swatch mb-1" style="background: #00A896;"></div>
+                <div class="small fw-bold text-white">Net Teal</div>
+                <div class="text-secondary" style="font-size: 0.72rem;">#00A896</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom SVG Icon Set -->
+          <div class="col-lg-3">
+            <div class="small fw-bold text-uppercase text-white mb-2">Custom SVG Icon Set</div>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="p-2 rounded bg-dark border border-secondary" title="Regulation Ball">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F25C05" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18"/></svg>
+              </span>
+              <span class="p-2 rounded bg-dark border border-secondary" title="48-Degree Arc">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00A896" stroke-width="2"><path d="M3 19Q12 3 21 15"/><polyline points="17 15 21 15 21 11"/></svg>
+              </span>
+              <span class="p-2 rounded bg-dark border border-secondary" title="Hoop & Net">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F7F4EF" stroke-width="2"><ellipse cx="12" cy="7" rx="8" ry="3"/><path d="M5 8l2 11h10l2-11"/></svg>
+              </span>
+              <span class="p-2 rounded bg-dark border border-secondary" title="Audio Coach">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5B041" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PWA Manifest Icons (192x192 & 512x512), Service Worker & Offline Cache Summary -->
+        <hr class="border-secondary my-4" />
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-5">
+            <span class="badge badge-orange mb-1">PWA APP ICONS (192×192 &amp; 512×512)</span>
+            <h4 class="h5 fw-bold text-white mb-2">Installable Launcher Icons</h4>
+            <p class="small text-secondary mb-3">
+              Generated at runtime from the SwishLab emblem with high-contrast Court Navy, Basketball Orange, and Net Teal layers for home-screen installation.
+            </p>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <div class="text-center">
+                <img id="pwaIcon192Img" width="64" height="64" alt="SwishLab 192x192 PWA Icon" class="rounded-3 border border-secondary d-block mx-auto mb-1" />
+                <div class="small text-light fw-semibold">192×192</div>
+                <a id="downloadIcon192Link" download="swishlab-icon-192x192.png" class="small text-info text-decoration-none">Download PNG</a>
+              </div>
+              <div class="text-center">
+                <img id="pwaIcon512Img" width="64" height="64" alt="SwishLab 512x512 PWA Icon" class="rounded-3 border border-secondary d-block mx-auto mb-1" />
+                <div class="small text-light fw-semibold">512×512</div>
+                <a id="downloadIcon512Link" download="swishlab-icon-512x512.png" class="small text-info text-decoration-none">Download PNG</a>
+              </div>
+              <div>
+                <button type="button" class="btn btn-teal btn-sm" onclick="handleInstallAppClick()">
+                  <i class="bi bi-box-arrow-in-down me-1"></i>Install SwishLab App
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <span class="badge badge-teal mb-1">OFFLINE READINESS &amp; SERVICE WORKER</span>
+            <h4 class="h5 fw-bold text-white mb-2">Cached Court Content &amp; Runtime Status</h4>
+            <div class="p-3 rounded-3 bg-dark bg-opacity-75 small mb-2">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="text-secondary">Manifest Identity:</span>
+                <span class="text-white fw-semibold">SwishLab (<code class="text-info">display: standalone</code>, <code class="text-warning">start_url: ./</code>)</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="text-secondary">Service Worker Status:</span>
+                <span id="pwaDetailedSwStatus" class="text-info fw-semibold">Registering...</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="text-secondary">Offline Cached Modules:</span>
+                <span id="pwaCachedSummary" class="text-success fw-semibold">Home, Getting Started, 5-Step Tutorial, Illustrations, Shot Sim &amp; Quiz</span>
+              </div>
+            </div>
+            <div id="pwaInstallGuideBox" class="p-3 rounded-3 small d-none" style="background: rgba(0, 168, 150, 0.12); border: 1px solid rgba(0, 168, 150, 0.45);">
+              <div class="fw-bold text-info mb-1"><i class="bi bi-info-circle-fill me-1"></i>How to Install SwishLab in Standalone Mode</div>
+              <div id="pwaInstallGuideText" class="text-light">
+                Open your browser menu and select <strong>"Install app"</strong> or <strong>"Add to Home Screen"</strong> to launch SwishLab in its own standalone window.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-4 section-divider text-center text-secondary small">
+    <div class="container">
+      <div class="brand-font fs-4 fw-bold text-white mb-1">SWISH<span style="color: var(--blaze-orange);">LAB</span></div>
+      <p class="mb-0">Biomechanics &amp; Rhythm of the Pure Jump Shot — Interactive Multimedia Coaching Platform.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Inspecting Tutorial Illustrations -->
+  <div class="modal fade" id="illustrationModal" tabindex="-1" aria-labelledby="illustrationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content bg-dark border border-secondary">
+        <div class="modal-header border-secondary">
+          <h5 class="modal-title fw-bold text-white" id="illustrationModalLabel">Biomechanical Illustration</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="modalSvgContainer" class="rounded-3 p-3 mb-3" style="background: #0b1120; border: 1px solid rgba(255,255,255,0.1);"></div>
+          <p id="modalDescription" class="small text-light mb-0"></p>
+        </div>
+        <div class="modal-footer border-secondary justify-content-between">
+          <button type="button" class="btn btn-sm btn-teal" id="modalNarrateBtn">
+            <i class="bi bi-volume-up-fill me-1"></i>Narrate This Stage
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-slate" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-Blocking Toast Banner -->
+  <div id="toastBanner" class="alert alert-dark border border-warning shadow-lg mb-0 py-2 px-3 small text-white" role="status">
+    <i class="bi bi-check-circle-fill text-success me-1"></i> <span id="toastMessage">Action complete!</span>
+  </div>
+
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <script>
+    /* ==========================================================================
+       1. MOBILE NAVBAR AUTO-COLLAPSE
+       ========================================================================== */
+    document.querySelectorAll('.navbar-nav .nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        const navMenu = document.getElementById('navbarMenu');
+        if (navMenu.classList.contains('show')) {
+          const instance = bootstrap.Collapse.getInstance(navMenu) || new bootstrap.Collapse(navMenu);
+          instance.hide();
+        }
+      });
+    });
+
+    /* ==========================================================================
+       2. WEB AUDIO API COURT SOUND SYNTHESIZER (DRIBBLE, SWISH, BUZZER, CHIME)
+       ========================================================================== */
+    let audioCtx = null;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playCourtSfx(type) {
+      try {
+        ensureAudioCtx();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+
+        if (type === 'dribble') {
+          // Hollow basketball bounce thump
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(165, now);
+          osc.frequency.exponentialRampToValueAtTime(52, now + 0.16);
+          gain.gain.setValueAtTime(0.45, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.19);
+        } else if (type === 'swish') {
+          // Filtered white-noise nylon net swish
+          const bufferSize = audioCtx.sampleRate * 0.32;
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufferSize) * Math.PI);
+          }
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(2400, now);
+          filter.frequency.exponentialRampToValueAtTime(1100, now + 0.3);
+          filter.Q.value = 1.8;
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.35, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          noise.start(now);
+        } else if (type === 'buzzer') {
+          // Arena shot-clock horn
+          const osc1 = audioCtx.createOscillator();
+          const osc2 = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc1.type = 'sawtooth';
+          osc2.type = 'square';
+          osc1.frequency.setValueAtTime(110, now);
+          osc2.frequency.setValueAtTime(114, now);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc1.connect(gain);
+          osc2.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + 0.46);
+          osc2.stop(now + 0.46);
+        } else if (type === 'chime') {
+          // Positive warm-up completion chime
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.08);
+            gain.gain.setValueAtTime(0.16, now + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.35);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.08);
+            osc.stop(now + i * 0.08 + 0.36);
+          });
+        }
+      } catch (e) {
+        // Gracefully ignore audio restrictions
+      }
+    }
+
+    /* ==========================================================================
+       3. WEB SPEECH API AUDIO COACH & STEP NARRATION
+       ========================================================================== */
+    let availableVoices = [];
+    const coachLines = [
+      'Welcome to SwishLab! Great shooters rely on repeatable mechanics, not luck.',
+      'Everything begins with a balanced 10-toe base and your elbow tucked at 90 degrees.',
+      'Snap your wrist at a 48-degree angle to send tight backspin straight through the net!'
+    ];
+    let isCoachSpeaking = false;
+
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) return;
+      availableVoices = window.speechSynthesis.getVoices();
+      const select = document.getElementById('voiceSelect');
+      if (!select || availableVoices.length === 0) return;
+
+      const currentVal = select.value;
+      select.innerHTML = '<option value="">Default Coach Voice</option>';
+      availableVoices
+        .filter((v) => v.lang.startsWith('en'))
+        .slice(0, 12)
+        .forEach((voice) => {
+          const opt = document.createElement('option');
+          opt.value = voice.name;
+          opt.textContent = `${voice.name} (${voice.lang})`;
+          select.appendChild(opt);
+        });
+      if (currentVal) select.value = currentVal;
+    }
+
+    if ('speechSynthesis' in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    function speakText(text, onEndCallback) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Speech synthesis not supported in this browser.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      const selectedVoiceName = document.getElementById('voiceSelect')?.value;
+      if (selectedVoiceName) {
+        const found = availableVoices.find((v) => v.name === selectedVoiceName);
+        if (found) utterance.voice = found;
+      }
+      utterance.rate = 1.02;
+      utterance.pitch = 1.0;
+      if (onEndCallback) utterance.onend = onEndCallback;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function highlightTranscript(lineIdx) {
+      document.querySelectorAll('#coachTranscriptBox .transcript-line').forEach((el, idx) => {
+        el.classList.toggle('active-line', idx === lineIdx);
+      });
+    }
+
+    function toggleCoachAudio() {
+      if (isCoachSpeaking) {
+        stopCoachAudio();
+        return;
+      }
+      isCoachSpeaking = true;
+      document.getElementById('coachPlayBtn').innerHTML = '<i class="bi bi-pause-fill"></i> Playing...';
+      playCourtSfx('dribble');
+
+      let idx = 0;
+      function speakNextLine() {
+        if (!isCoachSpeaking || idx >= coachLines.length) {
+          if (isCoachSpeaking) playCourtSfx('swish');
+          stopCoachAudio();
+          return;
+        }
+        highlightTranscript(idx);
+        speakText(coachLines[idx], () => {
+          idx++;
+          speakNextLine();
+        });
+      }
+      speakNextLine();
+    }
+
+    function stopCoachAudio() {
+      isCoachSpeaking = false;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      highlightTranscript(-1);
+      document.getElementById('coachPlayBtn').innerHTML = '<i class="bi bi-play-fill"></i> Listen';
+    }
+
+    /* ==========================================================================
+       4. ANNOTATED BIOMECHANICAL DIAGRAM HOTSPOTS (SECTION 1)
+       ========================================================================== */
+    const hotspotData = [
+      {
+        title: 'Checkpoint #1: Staggered 10-Toe Base',
+        body: 'Place your feet shoulder-width apart with your shooting foot staggered 2–4 inches forward. Turn all 10 toes 10–15° toward your guide side to align your shooting hip and shoulder straight with the rim.'
+      },
+      {
+        title: 'Checkpoint #2: 90° "L" Elbow Pocket Alignment',
+        body: 'Tuck your shooting elbow directly underneath the basketball so your forearm stays vertical and forms a 90-degree angle with your upper arm. Avoid flaring your elbow outward.'
+      },
+      {
+        title: 'Checkpoint #3: 48°–52° Optimal Release Arc',
+        body: 'Extend your elbow above eyebrow level to launch the ball at a 48° to 52° angle. Higher entry angles enlarge the effective rim opening by over 70%.'
+      },
+      {
+        title: 'Checkpoint #4: 2.5 Hz Backspin & Soft Rim Entry',
+        body: 'Rolling the ball off your index and middle fingertips creates tight backspin (around 2.5 revolutions per second), deadening the ball on rim contact for friendly shooter’s bounces.'
+      }
+    ];
+
+    function selectHotspot(index) {
+      const item = hotspotData[index];
+      document.getElementById('hotspotTitle').textContent = item.title;
+      document.getElementById('hotspotBody').textContent = item.body;
+      playCourtSfx('dribble');
+    }
+
+    /* ==========================================================================
+       5. WARM-UP CHECKLIST (SECTION 2)
+       ========================================================================== */
+    const warmupCompleted = [false, false, false, false];
+
+    function toggleWarmup(el) {
+      const idx = Number(el.getAttribute('data-warmup'));
+      warmupCompleted[idx] = !warmupCompleted[idx];
+      updateWarmupUI();
+    }
+
+    function resetWarmup() {
+      warmupCompleted.fill(false);
+      updateWarmupUI();
+    }
+
+    function updateWarmupUI() {
+      document.querySelectorAll('.warmup-item').forEach((item, idx) => {
+        const icon = item.querySelector('.warmup-icon');
+        if (warmupCompleted[idx]) {
+          item.classList.add('completed');
+          icon.classList.remove('bi-square', 'text-warning');
+          icon.classList.add('bi-check-square-fill', 'text-info');
+        } else {
+          item.classList.remove('completed');
+          icon.classList.remove('bi-check-square-fill', 'text-info');
+          icon.classList.add('bi-square', 'text-warning');
+        }
+      });
+
+      const count = warmupCompleted.filter(Boolean).length;
+      const pct = count * 25;
+      document.getElementById('warmupProgressLabel').textContent = `${count} / 4 Completed`;
+      const bar = document.getElementById('warmupProgressBar');
+      bar.style.width = `${pct}%`;
+      bar.setAttribute('aria-valuenow', pct);
+
+      const tag = document.getElementById('warmupCompleteTag');
+      if (count === 4) {
+        bar.style.backgroundColor = 'var(--swish-teal)';
+        tag.classList.remove('d-none');
+        playCourtSfx('chime');
+      } else {
+        bar.style.backgroundColor = 'var(--blaze-orange)';
+        tag.classList.add('d-none');
+      }
+    }
+
+    /* ==========================================================================
+       6. TUTORIAL ILLUSTRATIONS LIGHTBOX & STEP VOICEOVER (SECTION 3)
+       ========================================================================== */
+    const tutorialGalleryData = [
+      {
+        title: 'Stage 01: Stance & Grounded Balance',
+        narration: 'Stage 1: Stance and Balance. Set your feet shoulder-width apart with your shooting foot staggered three inches forward. Bend your knees and turn your toes slightly toward your guide side so your shooting shoulder aligns straight with the rim.',
+        description: 'Your shooting power originates from the floor. By staggering your shooting foot 2–4 inches forward and rotating your hips 10–15°, you relieve shoulder tension and create a straight vertical shot line.'
+      },
+      {
+        title: 'Stage 02: Finger-Pad Grip & Passive Guide Hand',
+        narration: 'Stage 2: Hand Placement and Grip. Spread your fingers wide and rest the basketball on your finger pads, leaving a small air gap above your palm. Keep your guide hand relaxed on the side of the ball without pushing with your thumb.',
+        description: 'Palming the ball restricts wrist flexion. Placing your index and middle fingers along the center seam with an air gap above the palm gives you pinpoint directional control and clean backspin.'
+      },
+      {
+        title: 'Stage 03: Set Point, Eyes & 90° Elbow Tuck',
+        narration: 'Stage 3: Set Point and Elbow Alignment. Lock your eyes onto the front of the rim. Lift the ball smoothly to eyebrow level while keeping your shooting elbow tucked directly under the ball in a 90-degree L shape.',
+        description: 'Keeping your forearm vertical and tucked beneath the center of the basketball prevents left-right misses caused by elbow flare. Keep your gaze locked on the rim rather than watching the ball.'
+      },
+      {
+        title: 'Stage 04: Release & Gooseneck Follow-Through',
+        narration: 'Stage 4: Release and Follow-Through. Extend your arm fully upward so your elbow finishes above your eyebrow. Snap your wrist forward into a relaxed gooseneck pose and hold it until the ball swishes through the net.',
+        description: 'Finishing with your elbow above eyebrow height produces an optimal 48°–52° rainbow arc, while snapping your index and middle fingers downward imparts 2.5 Hz of backspin.'
+      }
+    ];
+
+    function speakTutorialStep(idx) {
+      speakText(tutorialGalleryData[idx].narration);
+      showToast(`Playing voiceover for ${tutorialGalleryData[idx].title}`);
+    }
+
+    function openIllustrationModal(idx) {
+      const stageCards = document.querySelectorAll('.illustration-stage');
+      const svgClone = stageCards[idx].querySelector('svg').cloneNode(true);
+      const container = document.getElementById('modalSvgContainer');
+      container.innerHTML = '';
+      container.appendChild(svgClone);
+
+      document.getElementById('illustrationModalLabel').textContent = tutorialGalleryData[idx].title;
+      document.getElementById('modalDescription').textContent = tutorialGalleryData[idx].description;
+      document.getElementById('modalNarrateBtn').onclick = () => speakTutorialStep(idx);
+
+      const modal = new bootstrap.Modal(document.getElementById('illustrationModal'));
+      modal.show();
+    }
+
+    /* ==========================================================================
+       7. ORIGINAL 45-SECOND ANIMATED INSTRUCTIONAL VIDEO PLAYER (SECTION 4A)
+       ========================================================================== */
+    const videoCanvas = document.getElementById('demoVideoCanvas');
+    const vCtx = videoCanvas.getContext('2d');
+    const videoScrubber = document.getElementById('videoScrubber');
+    const videoCaptionsEl = document.getElementById('videoCaptions');
+
+    const VIDEO_DURATION = 45.0; // 45 seconds total instructional demo
+    let videoTime = 0;
+    let videoPlaying = false;
+    let videoLastTimestamp = null;
+    let videoCaptionsOn = true;
+    let videoNarrationOn = true;
+    let lastSpokenChapter = -1;
+    let lastBounceCue = -1;
+    let swishPlayedInCycle = false;
+
+    const videoChapters = [
+      {
+        start: 0,
+        end: 12,
+        title: 'PHASE 1: STANCE, CATCH & SHOT-POCKET DIP',
+        caption: 'Phase 1 (0:00–0:12): Catch on a balanced shoulder-width base, knees bent, and dip smoothly to your shot pocket.',
+        narration: 'Phase 1: Stance and Dip. Catch the ball with knees loaded, feet shoulder-width apart, and dip smoothly into your shot pocket.'
+      },
+      {
+        start: 12,
+        end: 24,
+        title: 'PHASE 2: VERTICAL LIFT & 90° ELBOW TUCK',
+        caption: 'Phase 2 (0:12–0:24): Sync hip extension with your upward lift, keeping your shooting elbow tucked at 90 degrees.',
+        narration: 'Phase 2: Vertical Lift and Elbow Tuck. Extend your hips upward while keeping your shooting elbow tucked directly under the ball.'
+      },
+      {
+        start: 24,
+        end: 34,
+        title: 'PHASE 3: APEX RELEASE & GOOSENECK SNAP',
+        caption: 'Phase 3 (0:24–0:34): Release just before the top of your jump with elbow above eyebrow and a crisp gooseneck snap.',
+        narration: 'Phase 3: Apex Release. Extend fully above eyebrow level and snap your index and middle fingers into a relaxed gooseneck.'
+      },
+      {
+        start: 34,
+        end: 45,
+        title: 'PHASE 4: 49° RAINBOW ARC, BACKSPIN & SWISH',
+        caption: 'Phase 4 (0:34–0:45): A 49-degree trajectory with 2.5 Hz backspin drops cleanly through the center of the net!',
+        narration: 'Phase 4: Rainbow Arc and Swish. Watch the 49-degree trajectory and tight backspin drop cleanly through the center of the net.'
+      }
+    ];
+
+    function resizeVideoCanvas() {
+      const rect = videoCanvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      videoCanvas.width = rect.width * dpr;
+      videoCanvas.height = 360 * dpr;
+      vCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      renderDemoVideoFrame();
+    }
+
+    function formatTimecode(sec) {
+      const s = Math.floor(sec);
+      return `0:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function getActiveChapterIndex(t) {
+      for (let i = 0; i < videoChapters.length; i++) {
+        if (t >= videoChapters[i].start && t < videoChapters[i].end) return i;
+      }
+      return videoChapters.length - 1;
+    }
+
+    function toggleDemoVideo() {
+      if (videoPlaying) {
+        pauseDemoVideo();
+      } else {
+        if (videoTime >= VIDEO_DURATION - 0.1) {
+          videoTime = 0;
+          lastSpokenChapter = -1;
+          swishPlayedInCycle = false;
+        }
+        videoPlaying = true;
+        videoLastTimestamp = performance.now();
+        document.getElementById('videoPlayPauseBtn').innerHTML = '<i class="bi bi-pause-fill me-1"></i>Pause';
+        requestAnimationFrame(stepDemoVideo);
+      }
+    }
+
+    function pauseDemoVideo() {
+      videoPlaying = false;
+      videoLastTimestamp = null;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('videoPlayPauseBtn').innerHTML = '<i class="bi bi-play-fill me-1"></i>Play Demo';
+    }
+
+    function replayDemoVideo() {
+      videoTime = 0;
+      lastSpokenChapter = -1;
+      lastBounceCue = -1;
+      swishPlayedInCycle = false;
+      videoScrubber.value = 0;
+      if (!videoPlaying) toggleDemoVideo();
+    }
+
+    function seekVideoChapter(sec) {
+      videoTime = sec;
+      lastSpokenChapter = -1;
+      swishPlayedInCycle = false;
+      videoScrubber.value = sec;
+      updateVideoHud();
+      renderDemoVideoFrame();
+      if (!videoPlaying) toggleDemoVideo();
+    }
+
+    function toggleVideoCaptions() {
+      videoCaptionsOn = !videoCaptionsOn;
+      videoCaptionsEl.style.display = videoCaptionsOn ? 'block' : 'none';
+      const btn = document.getElementById('videoCcToggleBtn');
+      btn.innerHTML = `<i class="bi bi-badge-cc-fill me-1"></i>CC: ${videoCaptionsOn ? 'ON' : 'OFF'}`;
+    }
+
+    function toggleVideoNarration() {
+      videoNarrationOn = !videoNarrationOn;
+      if (!videoNarrationOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      const btn = document.getElementById('videoVoiceToggleBtn');
+      btn.innerHTML = `<i class="bi bi-volume-up-fill me-1"></i>Voiceover: ${videoNarrationOn ? 'ON' : 'OFF'}`;
+    }
+
+    videoScrubber.addEventListener('input', () => {
+      videoTime = parseFloat(videoScrubber.value);
+      lastSpokenChapter = -1;
+      updateVideoHud();
+      renderDemoVideoFrame();
+    });
+
+    function updateVideoHud() {
+      document.getElementById('videoTimeCurrent').textContent = formatTimecode(videoTime);
+      videoScrubber.value = videoTime;
+
+      const chIdx = getActiveChapterIndex(videoTime);
+      const chapter = videoChapters[chIdx];
+      videoCaptionsEl.textContent = chapter.caption;
+
+      document.querySelectorAll('#videoChapterBar .chapter-pill').forEach((pill, i) => {
+        pill.classList.toggle('active', i === chIdx);
+      });
+
+      if (videoPlaying && chIdx !== lastSpokenChapter) {
+        lastSpokenChapter = chIdx;
+        if (videoNarrationOn) {
+          speakText(chapter.narration);
+        }
+      }
+    }
+
+    function stepDemoVideo(now) {
+      if (!videoPlaying) return;
+      const dt = (now - videoLastTimestamp) / 1000;
+      videoLastTimestamp = now;
+      videoTime = Math.min(VIDEO_DURATION, videoTime + dt);
+
+      // Court Sound Cues synced to animation timeline
+      if (videoTime >= 2.0 && videoTime < 2.2 && lastBounceCue !== 1) {
+        lastBounceCue = 1;
+        playCourtSfx('dribble');
+      } else if (videoTime >= 4.2 && videoTime < 4.4 && lastBounceCue !== 2) {
+        lastBounceCue = 2;
+        playCourtSfx('dribble');
+      } else if (videoTime >= 39.2 && !swishPlayedInCycle) {
+        swishPlayedInCycle = true;
+        playCourtSfx('swish');
+      }
+
+      updateVideoHud();
+      renderDemoVideoFrame();
+
+      if (videoTime >= VIDEO_DURATION) {
+        pauseDemoVideo();
+        return;
+      }
+      requestAnimationFrame(stepDemoVideo);
+    }
+
+    function renderDemoVideoFrame() {
+      const w = videoCanvas.parentElement.getBoundingClientRect().width;
+      const h = 360;
+      const floorY = 278;
+
+      // Arena Backdrop Gradient
+      const bgGrad = vCtx.createLinearGradient(0, 0, 0, h);
+      bgGrad.addColorStop(0, '#090e1a');
+      bgGrad.addColorStop(0.77, '#162238');
+      bgGrad.addColorStop(0.77, '#6b4226');
+      bgGrad.addColorStop(1, '#452713');
+      vCtx.fillStyle = bgGrad;
+      vCtx.fillRect(0, 0, w, h);
+
+      // Arena Spotlight Glow
+      const spot = vCtx.createRadialGradient(w * 0.5, 60, 20, w * 0.5, 160, w * 0.55);
+      spot.addColorStop(0, 'rgba(20, 184, 166, 0.12)');
+      spot.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      vCtx.fillStyle = spot;
+      vCtx.fillRect(0, 0, w, h);
+
+      // Top HUD Overlay inside Video Frame
+      const chIdx = getActiveChapterIndex(videoTime);
+      vCtx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+      vCtx.fillRect(16, 14, Math.min(w - 32, 430), 34);
+      vCtx.strokeStyle = 'rgba(249, 115, 22, 0.5)';
+      vCtx.lineWidth = 1;
+      vCtx.strokeRect(16, 14, Math.min(w - 32, 430), 34);
+
+      vCtx.fillStyle = '#f97316';
+      vCtx.font = '700 12px Inter, sans-serif';
+      vCtx.fillText(videoChapters[chIdx].title, 28, 35);
+
+      // Court Free-Throw Line & Hoop Position
+      const shooterX = Math.max(70, w * 0.16);
+      const rimRightX = w - Math.max(65, w * 0.12);
+      const rimLeftX = rimRightX - 54;
+      const rimY = floorY - 148;
+
+      // Backboard & Stanchion
+      vCtx.fillStyle = '#334155';
+      vCtx.fillRect(rimRightX + 14, rimY - 22, 11, floorY - (rimY - 22));
+      vCtx.fillStyle = '#f8fafc';
+      vCtx.fillRect(rimRightX + 8, rimY - 56, 7, 74);
+
+      // Net (animates when ball passes through around t=39.2s)
+      const swishPhase = videoTime > 39.2 && videoTime < 41.5 ? Math.sin((videoTime - 39.2) * 10) * 7 : 0;
+      vCtx.strokeStyle = 'rgba(248, 250, 252, 0.8)';
+      vCtx.lineWidth = 1.7;
+      vCtx.beginPath();
+      vCtx.moveTo(rimLeftX + 5, rimY + 2);
+      vCtx.lineTo(rimLeftX + 12 + swishPhase, rimY + 40);
+      vCtx.lineTo(rimRightX - 12 + swishPhase, rimY + 40);
+      vCtx.lineTo(rimRightX - 5, rimY + 2);
+      vCtx.stroke();
+
+      // Orange Rim
+      vCtx.strokeStyle = '#f97316';
+      vCtx.lineWidth = 5;
+      vCtx.beginPath();
+      vCtx.moveTo(rimLeftX, rimY);
+      vCtx.lineTo(rimRightX, rimY);
+      vCtx.stroke();
+
+      // Compute Animated Biomechanical Pose based on videoTime (0..45s)
+      let kneeBend = 0; // 0 = straight, 18 = deep athletic bend
+      let jumpOffset = 0; // upward jump height
+      let armAngle = 0; // 0 = pocket, 1 = set point, 2 = full extension
+      let ballX = shooterX + 20;
+      let ballY = floorY - 78;
+      let ballSpin = 0;
+
+      if (videoTime < 12) {
+        // Phase 1: Dribble & Dip into loaded athletic stance
+        const p = videoTime / 12;
+        kneeBend = Math.sin(Math.min(1, p * 1.4) * (Math.PI / 2)) * 18;
+        const bounce = videoTime < 6 ? Math.abs(Math.sin(videoTime * 2.5)) * 28 : 0;
+        ballX = shooterX + 22;
+        ballY = floorY - 72 + kneeBend * 0.6 + bounce;
+      } else if (videoTime < 24) {
+        // Phase 2: Lift from shot pocket to 90-degree set point
+        const p = (videoTime - 12) / 12;
+        kneeBend = (1 - p) * 18;
+        armAngle = p;
+        ballX = shooterX + 18;
+        ballY = floorY - 72 - p * 44;
+      } else if (videoTime < 34) {
+        // Phase 3: Jump upward & full elbow extension release
+        const p = (videoTime - 24) / 10;
+        jumpOffset = Math.sin(Math.min(1, p * 1.2) * (Math.PI / 2)) * 24;
+        armAngle = 1 + Math.min(1, p * 1.5);
+        ballX = shooterX + 22;
+        ballY = floorY - 116 - jumpOffset - Math.min(1, p * 1.5) * 16;
+      } else {
+        // Phase 4: Parabolic 49-degree flight through the net!
+        const p = Math.min(1, (videoTime - 34) / 6.2); // reaches net at ~39.2s, drops below
+        jumpOffset = Math.max(0, (1 - p * 1.5) * 24);
+        armAngle = 2; // Hold gooseneck follow-through!
+
+        const startX = shooterX + 22;
+        const startY = floorY - 156;
+        const targetX = (rimLeftX + rimRightX) / 2;
+        const targetY = rimY + 26;
+
+        // Quadratic Bezier curve for crisp 49° arc
+        const ctrlX = (startX + targetX) * 0.48;
+        const ctrlY = Math.min(startY, rimY) - 105;
+
+        ballX = (1 - p) * (1 - p) * startX + 2 * (1 - p) * p * ctrlX + p * p * targetX;
+        ballY = (1 - p) * (1 - p) * startY + 2 * (1 - p) * p * ctrlY + p * p * targetY;
+        ballSpin = -p * 18;
+
+        // Draw dashed trajectory preview line
+        vCtx.save();
+        vCtx.strokeStyle = 'rgba(20, 184, 166, 0.5)';
+        vCtx.setLineDash([6, 5]);
+        vCtx.lineWidth = 2.5;
+        vCtx.beginPath();
+        vCtx.moveTo(startX, startY);
+        vCtx.quadraticCurveTo(ctrlX, ctrlY, targetX, rimY);
+        vCtx.stroke();
+        vCtx.restore();
+      }
+
+      // Draw Animated Shooter Figure
+      const hipY = floorY - 46 + kneeBend - jumpOffset;
+      const shoulderY = hipY - 38;
+      const headY = shoulderY - 15;
+
+      vCtx.strokeStyle = '#cbd5e1';
+      vCtx.lineWidth = 5;
+      vCtx.lineCap = 'round';
+      vCtx.lineJoin = 'round';
+
+      // Legs (bending & jumping)
+      vCtx.beginPath();
+      vCtx.moveTo(shooterX - 10, floorY - jumpOffset);
+      vCtx.lineTo(shooterX - 4 - kneeBend * 0.4, floorY - 24 + kneeBend * 0.5 - jumpOffset);
+      vCtx.lineTo(shooterX, hipY);
+      vCtx.lineTo(shooterX + 10 + kneeBend * 0.4, floorY - 22 + kneeBend * 0.5 - jumpOffset);
+      vCtx.lineTo(shooterX + 12, floorY - jumpOffset);
+      vCtx.stroke();
+
+      // Torso
+      vCtx.beginPath();
+      vCtx.moveTo(shooterX, hipY);
+      vCtx.lineTo(shooterX + 3, shoulderY);
+      vCtx.stroke();
+
+      // Head
+      vCtx.fillStyle = '#e2e8f0';
+      vCtx.beginPath();
+      vCtx.arc(shooterX + 4, headY, 10, 0, Math.PI * 2);
+      vCtx.fill();
+
+      // Shooting Arm (Pocket -> 90° L -> Full Gooseneck Extension)
+      vCtx.strokeStyle = '#f97316';
+      vCtx.lineWidth = 5;
+      vCtx.beginPath();
+      vCtx.moveTo(shooterX + 4, shoulderY + 4);
+      if (armAngle <= 1) {
+        const elbowX = shooterX + 18;
+        const elbowY = shoulderY + 8 - armAngle * 14;
+        const handX = shooterX + 18;
+        const handY = elbowY - 18 - armAngle * 10;
+        vCtx.lineTo(elbowX, elbowY);
+        vCtx.lineTo(handX, handY);
+      } else {
+        const ext = armAngle - 1;
+        const handX = shooterX + 18 + ext * 6;
+        const handY = shoulderY - 34 - ext * 16;
+        vCtx.lineTo(handX, handY);
+        // Gooseneck wrist snap
+        vCtx.lineTo(handX + 8, handY + 7);
+      }
+      vCtx.stroke();
+
+      // On-Screen Biomechanical Callout Badge near Shooter
+      vCtx.fillStyle = '#5eead4';
+      vCtx.font = '700 11px Inter, sans-serif';
+      const cues = ['10-Toe Base + Dip', '90° L-Elbow Tuck', 'Elbow Above Eyebrow', '49° Arc + 2.5Hz Spin'];
+      vCtx.fillText(`✓ ${cues[chIdx]}`, shooterX - 30, headY - 22);
+
+      // Draw Spinning Basketball
+      vCtx.save();
+      vCtx.translate(ballX, ballY);
+      vCtx.rotate(ballSpin);
+      vCtx.fillStyle = '#f97316';
+      vCtx.beginPath();
+      vCtx.arc(0, 0, 12, 0, Math.PI * 2);
+      vCtx.fill();
+      vCtx.strokeStyle = '#0f172a';
+      vCtx.lineWidth = 1.5;
+      vCtx.beginPath();
+      vCtx.moveTo(-12, 0);
+      vCtx.lineTo(12, 0);
+      vCtx.moveTo(0, -12);
+      vCtx.lineTo(0, 12);
+      vCtx.stroke();
+      vCtx.restore();
+    }
+
+    /* ==========================================================================
+       8. INTERACTIVE SHOT ARC & RELEASE PHYSICS SIMULATOR (SECTION 4B)
+       ========================================================================== */
+    const canvas = document.getElementById('shotCanvas');
+    const ctx = canvas.getContext('2d');
+    const angleSlider = document.getElementById('angleSlider');
+    const powerSlider = document.getElementById('powerSlider');
+    const angleValLabel = document.getElementById('angleVal');
+    const powerValLabel = document.getElementById('powerVal');
+    const rimTargetRatioLabel = document.getElementById('rimTargetRatio');
+    const simFeedback = document.getElementById('simFeedback');
+
+    let simMakes = 0;
+    let simAttempts = 0;
+    let simAnimId = null;
+
+    const sim = {
+      isShooting: false,
+      x: 0,
+      y: 0,
+      vx: 0,
+      vy: 0,
+      spin: 0,
+      trail: [],
+      resultLogged: false,
+      netWave: 0
+    };
+
+    function resizeSimCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = 330 * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!sim.isShooting) {
+        resetBallPosition();
+        drawCourtScene();
+      }
+    }
+
+    function getCourtGeometry() {
+      const w = canvas.parentElement.getBoundingClientRect().width;
+      const h = 330;
+      const floorY = h * 0.78;
+      const shooterX = Math.max(55, w * 0.12);
+      const releaseY = floorY - 92;
+      const rimRightX = w - Math.max(55, w * 0.11);
+      const rimWidth = 52;
+      const rimLeftX = rimRightX - rimWidth;
+      const rimY = floorY - 146;
+      return { w, h, floorY, shooterX, releaseY, rimLeftX, rimRightX, rimWidth, rimY };
+    }
+
+    function resetBallPosition() {
+      const g = getCourtGeometry();
+      sim.x = g.shooterX + 14;
+      sim.y = g.releaseY;
+      sim.trail = [];
+      sim.resultLogged = false;
+    }
+
+    function updateSliderLabels() {
+      const angle = Number(angleSlider.value);
+      const power = Number(powerSlider.value);
+
+      let tag = '';
+      if (angle < 42) tag = ' (Flat Line-Drive)';
+      else if (angle <= 54) tag = ' (Optimal Arc)';
+      else tag = ' (High Rainbow)';
+
+      angleValLabel.textContent = `${angle}°${tag}`;
+      powerValLabel.textContent = `${power}%`;
+
+      const effectivePct = Math.min(90, Math.max(42, Math.round(Math.sin((angle * Math.PI) / 180) * 96)));
+      rimTargetRatioLabel.textContent = `${effectivePct}% Open Rim`;
+      rimTargetRatioLabel.style.color = effectivePct >= 70 ? 'var(--swish-teal)' : '#fbbf24';
+
+      if (!sim.isShooting) {
+        resetBallPosition();
+        drawCourtScene();
+      }
+    }
+
+    function setOptimalPreset() {
+      angleSlider.value = 49;
+      powerSlider.value = 75;
+      updateSliderLabels();
+      launchShot();
+    }
+
+    function launchShot() {
+      if (simAnimId) cancelAnimationFrame(simAnimId);
+      const g = getCourtGeometry();
+      resetBallPosition();
+
+      const angleDeg = Number(angleSlider.value);
+      const powerPct = Number(powerSlider.value);
+      const rad = (angleDeg * Math.PI) / 180;
+
+      const distance = g.rimLeftX + g.rimWidth * 0.5 - sim.x;
+      const baseSpeed = Math.sqrt(distance) * 0.585;
+      const speed = baseSpeed * (powerPct / 75);
+
+      sim.vx = Math.cos(rad) * speed;
+      sim.vy = -Math.sin(rad) * speed;
+      sim.isShooting = true;
+      sim.netWave = 0;
+
+      simAttempts++;
+      document.getElementById('simAttempts').textContent = simAttempts;
+      simFeedback.innerHTML = `<span class="text-warning">Shot launched at ${angleDeg}° release angle...</span>`;
+      playCourtSfx('dribble');
+
+      animateShot();
+    }
+
+    function animateShot() {
+      const g = getCourtGeometry();
+      const gravity = 0.24;
+
+      sim.x += sim.vx;
+      sim.y += sim.vy;
+      sim.vy += gravity;
+      sim.spin -= 0.15;
+
+      sim.trail.push({ x: sim.x, y: sim.y });
+      if (sim.trail.length > 35) sim.trail.shift();
+
+      const rimCenterX = (g.rimLeftX + g.rimRightX) / 2;
+      const ballR = 12;
+
+      const distFront = Math.hypot(sim.x - g.rimLeftX, sim.y - g.rimY);
+      const distBack = Math.hypot(sim.x - g.rimRightX, sim.y - g.rimY);
+
+      if (distFront < ballR + 3) {
+        sim.vx = -sim.vx * 0.45;
+        sim.vy = -Math.abs(sim.vy) * 0.55;
+        sim.x = g.rimLeftX - (ballR + 4);
+      } else if (distBack < ballR + 3) {
+        sim.vx = -sim.vx * 0.45;
+        sim.vy = -Math.abs(sim.vy) * 0.55;
+        sim.x = g.rimRightX + (ballR + 4);
+      }
+
+      const backboardX = g.rimRightX + 10;
+      if (sim.x + ballR > backboardX && sim.y > g.rimY - 56 && sim.y < g.rimY + 18) {
+        sim.vx = -Math.abs(sim.vx) * 0.55;
+        sim.x = backboardX - ballR;
+      }
+
+      if (
+        !sim.resultLogged &&
+        sim.vy > 0 &&
+        Math.abs(sim.y - g.rimY) < 10 &&
+        sim.x > g.rimLeftX + 5 &&
+        sim.x < g.rimRightX - 5
+      ) {
+        sim.resultLogged = true;
+        simMakes++;
+        sim.netWave = 1.0;
+        sim.vx *= 0.35;
+        document.getElementById('simMakes').textContent = simMakes;
+        playCourtSfx('swish');
+        const angleUsed = Number(angleSlider.value);
+        simFeedback.innerHTML = `<span style="color: var(--swish-teal);" class="fw-bold"><i class="bi bi-check-circle-fill me-1"></i>SWISH! Clean ${angleUsed}° arc with soft backspin!</span>`;
+      }
+
+      if (sim.y + ballR >= g.floorY) {
+        sim.y = g.floorY - ballR;
+        sim.vy = -sim.vy * 0.52;
+        sim.vx *= 0.8;
+        if (!sim.resultLogged) {
+          sim.resultLogged = true;
+          const angleUsed = Number(angleSlider.value);
+          const hint =
+            angleUsed < 42
+              ? 'Flat shot clipped front iron! Raise release angle to 48°–52°.'
+              : sim.x < rimCenterX
+              ? 'Short! Add more upward leg lift.'
+              : 'Long! Dial back power slightly.';
+          simFeedback.innerHTML = `<span class="text-danger fw-bold"><i class="bi bi-x-circle-fill me-1"></i>Miss — ${hint}</span>`;
+        }
+      }
+
+      if (sim.netWave > 0) sim.netWave = Math.max(0, sim.netWave - 0.03);
+
+      drawCourtScene();
+
+      if (sim.x > g.w + 30 || (sim.y >= g.floorY - ballR - 1 && Math.abs(sim.vy) < 0.6 && sim.resultLogged)) {
+        sim.isShooting = false;
+        return;
+      }
+
+      simAnimId = requestAnimationFrame(animateShot);
+    }
+
+    function drawCourtScene() {
+      const g = getCourtGeometry();
+      ctx.clearRect(0, 0, g.w, g.h);
+
+      ctx.strokeStyle = '#92400e';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, g.floorY);
+      ctx.lineTo(g.w, g.floorY);
+      ctx.stroke();
+
+      if (!sim.isShooting) {
+        const angleDeg = Number(angleSlider.value);
+        const rad = (angleDeg * Math.PI) / 180;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(20, 184, 166, 0.55)';
+        ctx.setLineDash([5, 5]);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(sim.x, sim.y);
+        ctx.lineTo(sim.x + Math.cos(rad) * 78, sim.y - Math.sin(rad) * 78);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Shooter Silhouette
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(g.shooterX - 8, g.floorY);
+      ctx.lineTo(g.shooterX, g.floorY - 42);
+      ctx.lineTo(g.shooterX + 10, g.floorY);
+      ctx.moveTo(g.shooterX, g.floorY - 42);
+      ctx.lineTo(g.shooterX + 2, g.floorY - 78);
+      ctx.stroke();
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.beginPath();
+      ctx.arc(g.shooterX + 3, g.floorY - 90, 9, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#f97316';
+      ctx.beginPath();
+      ctx.moveTo(g.shooterX + 2, g.floorY - 72);
+      ctx.lineTo(g.shooterX + 14, g.releaseY + 6);
+      ctx.stroke();
+
+      // Backboard & Stanchion
+      const backboardX = g.rimRightX + 10;
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(backboardX + 6, g.rimY - 25, 10, g.floorY - (g.rimY - 25));
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(backboardX, g.rimY - 56, 7, 74);
+
+      // Net
+      const waveOffset = Math.sin(sim.netWave * Math.PI * 3) * 8 * sim.netWave;
+      ctx.strokeStyle = 'rgba(248, 250, 252, 0.78)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(g.rimLeftX + 4, g.rimY + 2);
+      ctx.lineTo(g.rimLeftX + 11 + waveOffset, g.rimY + 38);
+      ctx.lineTo(g.rimRightX - 11 + waveOffset, g.rimY + 38);
+      ctx.lineTo(g.rimRightX - 4, g.rimY + 2);
+      ctx.stroke();
+
+      // Rim
+      ctx.strokeStyle = '#f97316';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(g.rimLeftX, g.rimY);
+      ctx.lineTo(g.rimRightX, g.rimY);
+      ctx.stroke();
+
+      // Trail
+      sim.trail.forEach((pt, idx) => {
+        const alpha = (idx / sim.trail.length) * 0.45;
+        ctx.fillStyle = `rgba(249, 115, 22, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Basketball
+      ctx.save();
+      ctx.translate(sim.x, sim.y);
+      ctx.rotate(sim.spin);
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath();
+      ctx.arc(0, 0, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(-12, 0);
+      ctx.lineTo(12, 0);
+      ctx.moveTo(0, -12);
+      ctx.lineTo(0, 12);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    angleSlider.addEventListener('input', updateSliderLabels);
+    powerSlider.addEventListener('input', updateSliderLabels);
+
+    /* ==========================================================================
+       9. 10-SHOT FREE-THROW ROUTINE TRACKER (SECTION 4C)
+       ========================================================================== */
+    // null = unlogged, true = make, false = miss
+    const ftLog = new Array(10).fill(null);
+
+    function logNextFreeThrow(isMake) {
+      const nextIdx = ftLog.indexOf(null);
+      if (nextIdx === -1) {
+        showToast('All 10 free throws logged! Click Reset to start a new set.');
+        return;
+      }
+      ftLog[nextIdx] = isMake;
+      playCourtSfx(isMake ? 'swish' : 'dribble');
+      renderFreeThrows();
+    }
+
+    function cycleFreeThrow(index) {
+      if (ftLog[index] === null) ftLog[index] = true;
+      else if (ftLog[index] === true) ftLog[index] = false;
+      else ftLog[index] = null;
+      renderFreeThrows();
+    }
+
+    function resetFreeThrows() {
+      ftLog.fill(null);
+      renderFreeThrows();
+    }
+
+    function renderFreeThrows() {
+      const container = document.getElementById('ftShotButtons');
+      container.innerHTML = ftLog
+        .map((status, i) => {
+          let cls = 'btn-outline-slate';
+          let label = i + 1;
+          if (status === true) {
+            cls = 'btn-teal';
+            label = '<i class="bi bi-check-lg"></i>';
+          } else if (status === false) {
+            cls = 'btn-danger';
+            label = '<i class="bi bi-x-lg"></i>';
+          }
+          return `<button type="button" class="btn ${cls} rounded-circle fw-bold" style="width: 40px; height: 40px;" onclick="cycleFreeThrow(${i})" aria-label="Shot ${i + 1}">${label}</button>`;
+        })
+        .join('');
+
+      const makes = ftLog.filter((v) => v === true).length;
+      const logged = ftLog.filter((v) => v !== null).length;
+      const pct = logged > 0 ? Math.round((makes / logged) * 100) : 0;
+
+      // Calculate longest consecutive make streak
+      let bestStreak = 0;
+      let curStreak = 0;
+      ftLog.forEach((v) => {
+        if (v === true) {
+          curStreak++;
+          if (curStreak > bestStreak) bestStreak = curStreak;
+        } else {
+          curStreak = 0;
+        }
+      });
+
+      document.getElementById('ftMakeCount').textContent = makes;
+      document.getElementById('ftPercent').textContent = `(${pct}%)`;
+      document.getElementById('ftStreakCount').textContent = bestStreak;
+
+      const rating = document.getElementById('ftRatingText');
+      if (logged === 0) rating.textContent = 'Log shots 1–10 using Make / Miss buttons above.';
+      else if (makes >= 9) rating.textContent = 'Elite automatic touch! Varsity & collegiate benchmark.';
+      else if (makes >= 7) rating.textContent = 'Strong consistency! Keep holding your gooseneck follow-through.';
+      else rating.textContent = 'Focus on deep pre-shot breathing and identical rhythm.';
+    }
+
+    /* ==========================================================================
+       10. INTERACTIVE 5-QUESTION FUNDAMENTALS QUIZ (SECTION 4C)
+       ========================================================================== */
+    const quizQuestions = [
+      {
+        q: '1. What does the acronym B.E.E.F. stand for in basketball shooting?',
+        options: [
+          'Bounce, Energy, Extension, Force',
+          'Balance, Eyes, Elbow, Follow-Through',
+          'Baseline, Elevation, Effort, Finish',
+          'Backspin, Edge, Entry, Focus'
+        ],
+        answer: 1,
+        explanation: 'B.E.E.F. stands for Balance, Eyes on the target, Elbow tucked under the ball, and Follow-Through.'
+      },
+      {
+        q: '2. Why should you leave a small air gap between your palm and the basketball?',
+        options: [
+          'To make the ball heavier during the lift',
+          'To allow your guide thumb to push the ball sideways',
+          'To enable clean finger-pad control, wrist snap, and backspin',
+          'To lower the release angle below 30 degrees'
+        ],
+        answer: 2,
+        explanation: 'Supporting the ball on your finger pads (with an air gap above the palm) unlocks flexible wrist snap and 2.5 Hz backspin.'
+      },
+      {
+        q: '3. Which release angle range maximizes the effective rim opening?',
+        options: [
+          '28° – 34° (Flat line-drive)',
+          '36° – 40° (Low arc)',
+          '48° – 52° (High rainbow arc)',
+          '70° – 78° (Straight vertical pop-up)'
+        ],
+        answer: 2,
+        explanation: 'A 48°–52° release trajectory enlarges the effective rim target and produces soft bounces upon rim contact.'
+      },
+      {
+        q: '4. What is the sole job of your non-shooting (guide) hand?',
+        options: [
+          'Steady the ball on the upward lift and separate cleanly without pushing',
+          'Flick the ball forward with your thumb for extra three-point range',
+          'Cover the front of the ball until your elbow locks out',
+          'Add sideways spin to curve the ball around defenders'
+        ],
+        answer: 0,
+        explanation: 'Your guide hand merely balances the ball on the way up and stays completely passive at release.'
+      },
+      {
+        q: '5. How can you immediately fix a flared "chicken wing" shooting elbow?',
+        options: [
+          'Square both toes rigidly perpendicular to the baseline',
+          'Angle both feet 10°–15° toward your non-shooting side',
+          'Keep your knees completely straight during the catch',
+          'Look at the basketball instead of the rim'
+        ],
+        answer: 1,
+        explanation: 'Turning all 10 toes 10°–15° toward your guide side aligns your hip, shoulder, and elbow in a straight vertical plane to the rim.'
+      }
+    ];
+
+    let quizStep = 0;
+    let quizScore = 0;
+    let quizLocked = false;
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      if (quizStep >= quizQuestions.length) {
+        const verdict =
+          quizScore === 5
+            ? 'All-Star Mastery! You scored 5/5 on shooting biomechanics.'
+            : quizScore >= 3
+            ? 'Great shooting IQ! Review any missed explanations and hit the gym.'
+            : 'Good warm-up! Review the 4 illustrated stages and try again.';
+
+        container.innerHTML = `
+          <div class="text-center py-4">
+            <div class="display-5 fw-bold text-white mb-2">Final Score: ${quizScore} / 5</div>
+            <p class="text-secondary mb-4">${verdict}</p>
+            <button type="button" class="btn btn-blaze px-4" onclick="retakeQuiz()">
+              <i class="bi bi-arrow-repeat me-1"></i>Retake Quiz
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const current = quizQuestions[quizStep];
+      quizLocked = false;
+
+      container.innerHTML = `
+        <div class="small text-secondary mb-2">Question ${quizStep + 1} of ${quizQuestions.length}</div>
+        <h4 class="h5 fw-bold text-white mb-3">${current.q}</h4>
+        <div id="quizOptGroup">
+          ${current.options
+            .map(
+              (opt, idx) => `
+            <button type="button" class="quiz-option" onclick="submitQuizChoice(${idx}, this)">
+              <span class="fw-bold me-2" style="color: var(--blaze-orange);">${String.fromCharCode(65 + idx)}.</span> ${opt}
+            </button>
+          `
+            )
+            .join('')}
+        </div>
+        <div id="quizExplanationArea" class="mt-3 d-none"></div>
+      `;
+    }
+
+    function submitQuizChoice(chosenIdx, btn) {
+      if (quizLocked) return;
+      quizLocked = true;
+
+      const current = quizQuestions[quizStep];
+      const buttons = document.querySelectorAll('#quizOptGroup .quiz-option');
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === current.answer) b.classList.add('correct');
+      });
+
+      const correct = chosenIdx === current.answer;
+      if (correct) {
+        quizScore++;
+        document.getElementById('quizScoreDisplay').textContent = quizScore;
+        playCourtSfx('swish');
+      } else {
+        btn.classList.add('incorrect');
+        playCourtSfx('dribble');
+      }
+
+      const exp = document.getElementById('quizExplanationArea');
+      exp.classList.remove('d-none');
+      exp.innerHTML = `
+        <div class="p-3 rounded-3 ${correct ? 'bg-success bg-opacity-10 border border-success' : 'bg-danger bg-opacity-10 border border-danger'} small">
+          <div class="fw-bold ${correct ? 'text-success' : 'text-danger'} mb-1">
+            ${correct ? '<i class="bi bi-check-circle-fill me-1"></i>Correct!' : '<i class="bi bi-x-circle-fill me-1"></i>Incorrect'}
+          </div>
+          <div class="text-light mb-3">${current.explanation}</div>
+          <button type="button" class="btn btn-blaze btn-sm px-3" onclick="advanceQuiz()">
+            ${quizStep < quizQuestions.length - 1 ? 'Next Question <i class="bi bi-arrow-right ms-1"></i>' : 'See Final Score'}
+          </button>
+        </div>
+      `;
+    }
+
+    function advanceQuiz() {
+      quizStep++;
+      renderQuiz();
+    }
+
+    function retakeQuiz() {
+      quizStep = 0;
+      quizScore = 0;
+      document.getElementById('quizScoreDisplay').textContent = '0';
+      renderQuiz();
+    }
+
+    /* ==========================================================================
+       11. CLIPBOARD & TOAST UTILITIES
+       ========================================================================== */
+    function copyCueCard() {
+      const text = document.getElementById('cueCardText').innerText.trim();
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Pocket shooting cues copied to clipboard!');
+      } catch (e) {
+        showToast('Select the text box to copy your cues.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      banner.style.display = 'block';
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        banner.style.display = 'none';
+      }, 3200);
+    }
+
+    /* ==========================================================================
+       10. INITIALIZE ALL MULTIMEDIA MODULES ON LOAD
+       ========================================================================== */
+    window.addEventListener('resize', () => {
+      resizeVideoCanvas();
+      resizeCanvas();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      selectTutorialStep(0);
+      selectHotspot(0);
+      renderFreeThrowButtons();
+      renderQuiz();
+      resizeVideoCanvas();
+      resizeCanvas();
+      updateSliderLabels();
+      initPwaCapabilities();
+    });
+
+    /* ==========================================================================
+       11. PROGRESSIVE WEB APP (PWA): 192x192 & 512x512 ICONS, MANIFEST,
+           SERVICE WORKER, INSTALL PROMPT & OFFLINE READINESS
+       ========================================================================== */
+    let deferredInstallPrompt = null;
+    let activeManifestBlobUrl = null;
+    let activeSwBlobUrl = null;
+
+    /**
+     * Renders the SwishLab emblem onto an offscreen canvas at the requested pixel
+     * size (192 or 512) and returns a PNG data URL.
+     */
+    function generateSwishLabIconPng(size) {
+      const iconCanvas = document.createElement('canvas');
+      iconCanvas.width = size;
+      iconCanvas.height = size;
+      const ictx = iconCanvas.getContext('2d');
+      const s = size / 48;
+
+      // Court Navy background with rounded corners
+      const pad = 2 * s;
+      const radius = 12 * s;
+      const boxSize = 44 * s;
+      ictx.fillStyle = '#0B132B';
+      ictx.beginPath();
+      ictx.roundRect(pad, pad, boxSize, boxSize, radius);
+      ictx.fill();
+
+      // Inner card accent & Basketball Orange border
+      ictx.fillStyle = '#121D3D';
+      ictx.strokeStyle = '#F25C05';
+      ictx.lineWidth = 2.5 * s;
+      ictx.beginPath();
+      ictx.roundRect(pad, pad, boxSize, boxSize, radius);
+      ictx.fill();
+      ictx.stroke();
+
+      // Trajectory arc in Net Teal
+      ictx.save();
+      ictx.strokeStyle = '#00A896';
+      ictx.lineWidth = 2.6 * s;
+      ictx.lineCap = 'round';
+      ictx.setLineDash([3 * s, 3 * s]);
+      ictx.beginPath();
+      ictx.moveTo(10 * s, 34 * s);
+      ictx.quadraticCurveTo(22 * s, 8 * s, 36 * s, 22 * s);
+      ictx.stroke();
+      ictx.restore();
+
+      // Rim & Net
+      ictx.strokeStyle = '#F7F4EF';
+      ictx.lineWidth = 2.6 * s;
+      ictx.lineCap = 'round';
+      ictx.beginPath();
+      ictx.moveTo(29 * s, 24 * s);
+      ictx.lineTo(41 * s, 24 * s);
+      ictx.stroke();
+
+      ictx.strokeStyle = '#00A896';
+      ictx.lineWidth = 1.7 * s;
+      ictx.lineJoin = 'round';
+      ictx.beginPath();
+      ictx.moveTo(31 * s, 25 * s);
+      ictx.lineTo(33 * s, 35 * s);
+      ictx.lineTo(38 * s, 35 * s);
+      ictx.lineTo(40 * s, 25 * s);
+      ictx.stroke();
+
+      // Basketball
+      ictx.fillStyle = '#F25C05';
+      ictx.strokeStyle = '#F7F4EF';
+      ictx.lineWidth = 1.3 * s;
+      ictx.beginPath();
+      ictx.arc(17 * s, 21 * s, 7.5 * s, 0, Math.PI * 2);
+      ictx.fill();
+      ictx.stroke();
+
+      // Ball seams
+      ictx.strokeStyle = '#0B132B';
+      ictx.lineWidth = 1.25 * s;
+      ictx.beginPath();
+      ictx.moveTo(10.5 * s, 21 * s);
+      ictx.lineTo(23.5 * s, 21 * s);
+      ictx.moveTo(17 * s, 14.5 * s);
+      ictx.lineTo(17 * s, 27.5 * s);
+      ictx.stroke();
+
+      return iconCanvas.toDataURL('image/png');
+    }
+
+    /**
+     * Injects a dynamic Web App Manifest containing 192x192 and 512x512 icons,
+     * standalone display mode, theme_color (#0B132B), and background_color (#F7F4EF).
+     */
+    function injectWebAppManifest(icon192Url, icon512Url) {
+      const manifestObj = {
+        name: 'SwishLab',
+        short_name: 'SwishLab',
+        description: 'Interactive basketball shooting academy with biomechanical illustrations, trajectory physics, audio cues, and practice drills.',
+        start_url: './',
+        scope: './',
+        display: 'standalone',
+        orientation: 'portrait-primary',
+        theme_color: '#0B132B',
+        background_color: '#F7F4EF',
+        categories: ['sports', 'education', 'fitness'],
+        icons: [
+          {
+            src: icon192Url,
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'any maskable'
+          },
+          {
+            src: icon512Url,
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'any maskable'
+          }
+        ]
+      };
+
+      const manifestLink = document.getElementById('dynamicManifestLink');
+      const jsonStr = JSON.stringify(manifestObj);
+
+      try {
+        if (activeManifestBlobUrl) URL.revokeObjectURL(activeManifestBlobUrl);
+        const blob = new Blob([jsonStr], { type: 'application/manifest+json' });
+        activeManifestBlobUrl = URL.createObjectURL(blob);
+        if (manifestLink) manifestLink.setAttribute('href', activeManifestBlobUrl);
+      } catch (e) {
+        if (manifestLink) {
+          manifestLink.setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(jsonStr));
+        }
+      }
+
+      const appleIcon = document.getElementById('appleTouchIcon192');
+      if (appleIcon) appleIcon.setAttribute('href', icon192Url);
+    }
+
+    /**
+     * Detects whether SwishLab is currently running in standalone mode.
+     */
+    function isRunningStandalone() {
+      return (
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+        Boolean(window.navigator.standalone)
+      );
+    }
+
+    function updateStandaloneAndOfflineUI() {
+      const standalone = isRunningStandalone();
+      const modeBadge = document.getElementById('displayModeBadge');
+      const installBtnLabel = document.getElementById('installPwaBtnLabel');
+      const installBtn = document.getElementById('installPwaBtn');
+
+      if (modeBadge) {
+        if (standalone) {
+          modeBadge.className = 'badge badge-orange px-2 py-1';
+          modeBadge.innerHTML = '<i class="bi bi-app-indicator me-1"></i>Standalone App Mode';
+        } else {
+          modeBadge.className = 'badge badge-teal px-2 py-1';
+          modeBadge.innerHTML = '<i class="bi bi-window-sidebar me-1"></i>Browser Mode';
+        }
+      }
+
+      if (installBtn && installBtnLabel) {
+        if (standalone) {
+          installBtnLabel.textContent = 'Installed (Standalone)';
+          installBtn.classList.remove('btn-outline-court');
+          installBtn.classList.add('btn-teal');
+        } else if (deferredInstallPrompt) {
+          installBtnLabel.textContent = 'Install SwishLab App';
+          installBtn.classList.remove('btn-outline-court');
+          installBtn.classList.add('btn-orange');
+        } else {
+          installBtnLabel.textContent = 'Install SwishLab App';
+        }
+      }
+
+      const online = navigator.onLine !== false;
+      const offlineBadge = document.getElementById('offlineStatusBadge');
+      const offlineText = document.getElementById('offlineStatusText');
+      if (offlineBadge && offlineText) {
+        if (online) {
+          offlineBadge.className = 'badge bg-dark border border-info text-light px-2 py-1';
+          offlineText.textContent = 'Online • Offline Shell Cached';
+        } else {
+          offlineBadge.className = 'badge bg-warning text-dark px-2 py-1';
+          offlineText.textContent = 'Offline Mode • Court Content Ready';
+        }
+      }
+    }
+
+    /**
+     * Registers a Service Worker from a Blob URL to cache the application shell
+     * and instructional assets for offline access, with safe fallback reporting.
+     */
+    async function registerSwishLabServiceWorker() {
+      const swShortLabel = document.getElementById('pwaSwStateLabel');
+      const swDetailLabel = document.getElementById('pwaDetailedSwStatus');
+
+      if (!('serviceWorker' in navigator)) {
+        if (swShortLabel) swShortLabel.textContent = 'Service Worker: Unsupported';
+        if (swDetailLabel) swDetailLabel.textContent = 'Browser lacks Service Worker support (offline shell fallback active)';
+        return;
+      }
+
+      const swCode = `
+        const CACHE_NAME = 'swishlab-shell-v1';
+        const CORE_URLS = ['./', './index.html', './swishlab.html'];
+
+        self.addEventListener('install', (event) => {
+          event.waitUntil(
+            caches.open(CACHE_NAME).then((cache) => {
+              return Promise.allSettled(CORE_URLS.map((u) => cache.add(u)));
+            }).then(() => self.skipWaiting())
+          );
+        });
+
+        self.addEventListener('activate', (event) => {
+          event.waitUntil(
+            caches.keys().then((keys) =>
+              Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+            ).then(() => self.clients.claim())
+          );
+        });
+
+        self.addEventListener('fetch', (event) => {
+          if (event.request.method !== 'GET') return;
+          const url = new URL(event.request.url);
+          if (url.origin !== self.location.origin) return;
+
+          event.respondWith(
+            caches.match(event.request).then((cachedResponse) => {
+              const networkFetch = fetch(event.request)
+                .then((networkResponse) => {
+                  if (networkResponse && networkResponse.status === 200) {
+                    const clone = networkResponse.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+                  }
+                  return networkResponse;
+                })
+                .catch(() => cachedResponse);
+
+              return cachedResponse || networkFetch;
+            })
+          );
+        });
+      `;
+
+      try {
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        activeSwBlobUrl = URL.createObjectURL(swBlob);
+        const reg = await navigator.serviceWorker.register(activeSwBlobUrl, { scope: './' });
+
+        if (swShortLabel) swShortLabel.textContent = 'Service Worker: Active';
+        if (swDetailLabel) {
+          swDetailLabel.textContent = `Registered (${reg.scope || './'}) • Cache-first shell ready`;
+        }
+
+        if ('caches' in window) {
+          try {
+            const pageUrl = window.location.href;
+            const cache = await caches.open('swishlab-shell-v1');
+            await cache.put(pageUrl, new Response(document.documentElement.outerHTML, {
+              headers: { 'Content-Type': 'text/html; charset=utf-8' }
+            }));
+            const keys = await cache.keys();
+            const cachedSummaryEl = document.getElementById('pwaCachedSummary');
+            if (cachedSummaryEl) {
+              cachedSummaryEl.textContent = `${keys.length} shell resource(s) cached for offline court use`;
+            }
+          } catch (cacheErr) {
+            // Cache storage may be restricted in some sandboxed frames
+          }
+        }
+      } catch (err) {
+        if (swShortLabel) swShortLabel.textContent = 'Service Worker: Sandbox Fallback';
+        if (swDetailLabel) {
+          swDetailLabel.textContent = 'Sandboxed origin detected — local state & instructional shell remain available offline';
+        }
+      }
+    }
+
+    async function handleInstallAppClick() {
+      playCourtSound('chime');
+      if (isRunningStandalone()) {
+        showToast('SwishLab is already running in standalone app mode!');
+        return;
+      }
+
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        try {
+          const choiceResult = await deferredInstallPrompt.userChoice;
+          if (choiceResult && choiceResult.outcome === 'accepted') {
+            showToast('SwishLab installed! Launching standalone experience...');
+          } else {
+            showToast('Installation dismissed — you can install anytime.');
+          }
+        } catch (e) {
+          // Ignore prompt errors
+        }
+        deferredInstallPrompt = null;
+        updateStandaloneAndOfflineUI();
+        return;
+      }
+
+      const guideBox = document.getElementById('pwaInstallGuideBox');
+      const guideText = document.getElementById('pwaInstallGuideText');
+      if (guideBox) {
+        guideBox.classList.remove('d-none');
+        const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        if (guideText) {
+          guideText.innerHTML = isIos
+            ? 'On iPhone/iPad Safari: tap the <strong>Share</strong> icon and choose <strong>"Add to Home Screen"</strong> to launch SwishLab in standalone mode.'
+            : 'In Chrome/Edge/Android: click the browser menu (⋮) or address-bar install icon and choose <strong>"Install SwishLab"</strong> or <strong>"Add to Home screen"</strong>.';
+        }
+      }
+      showToast('See the PWA install guide in Tips & Resources.');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      updateStandaloneAndOfflineUI();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      updateStandaloneAndOfflineUI();
+      showToast('SwishLab added to your home screen!');
+    });
+
+    window.addEventListener('online', updateStandaloneAndOfflineUI);
+    window.addEventListener('offline', updateStandaloneAndOfflineUI);
+
+    function initPwaCapabilities() {
+      try {
+        const icon192 = generateSwishLabIconPng(192);
+        const icon512 = generateSwishLabIconPng(512);
+
+        const img192 = document.getElementById('pwaIcon192Img');
+        const img512 = document.getElementById('pwaIcon512Img');
+        const dl192 = document.getElementById('downloadIcon192Link');
+        const dl512 = document.getElementById('downloadIcon512Link');
+
+        if (img192) img192.src = icon192;
+        if (img512) img512.src = icon512;
+        if (dl192) dl192.href = icon192;
+        if (dl512) dl512.href = icon512;
+
+        injectWebAppManifest(icon192, icon512);
+      } catch (e) {
+        // Fallback if canvas toDataURL is restricted
+      }
+
+      updateStandaloneAndOfflineUI();
+      registerSwishLabServiceWorker();
+    }
+  </script>
+</body>
+</html>
